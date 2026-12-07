@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدينة الضيوف</title>
-<meta name="claude:search" content="لعبة صفية تفاعلية للصف الأول في فريج بحريني ليلي: أربعة ضيوف يعرّفون بمهنهم ثم يختفون، وتنقّب المجموعات في صناديق ملونة عن أدواتهم بمؤقت جولات، ثم تُفتح الصناديق ليعود كل ضيف بأداته ومكان عمله.">
+<meta name="claude:search" content="لعبة صفية تفاعلية للصف الأول في فريج بحريني ليلي تبدأ بطرق على الباب: أربعة ضيوف يعرّفون بمهنهم ثم يختفون، وتنقّب المجموعات في صناديق ملونة عن أدواتهم بمؤقت جولات، ثم تُفتح الصناديق ليعود كل ضيف بأداته ومكان عمله.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -93,6 +93,17 @@ button.magic{background:linear-gradient(135deg,#5b2fb8,#2a1f6e);border-color:#a9
 .g.ghost .gc{opacity:0}.g.ghost .gs{opacity:.3;transition:opacity .4s,filter .4s}
 .g.ghost.talk .gs{opacity:1;filter:drop-shadow(0 0 14px rgba(255,210,122,.9))}
 #vanish .msgline{font:400 clamp(24px,3vw,38px)/1.35 Lalezar,sans-serif;color:#fff3d6;min-height:1.4em}
+.wl{max-width:min(100%,calc((100svh - 300px)*1.7778))}
+.wlrow{position:absolute;left:18%;right:6%;bottom:11%;height:56%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2%;align-items:end}
+.wlrow div{position:relative;height:100%}
+.wlrow img{position:absolute;bottom:0;left:50%;height:100%;width:auto;transform:translateX(-50%) translateY(12%) scale(.85);opacity:0;transition:opacity .7s,transform .8s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 0 1.4cqw rgba(255,210,122,.65))}
+.wl.in .wlrow img{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.wlrow q{position:absolute;top:-2%;left:50%;transform:translateX(-50%);font:400 5cqw/1 Lalezar,sans-serif;color:var(--sun);text-shadow:0 0 1.5cqw rgba(255,200,90,.9);opacity:0;transition:opacity .5s 1s;quotes:none}
+.wl.in .wlrow q{opacity:1}
+.knock{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%) scale(.6);font:400 8cqw/1 Lalezar,sans-serif;color:#fff;text-shadow:0 0 2cqw rgba(255,200,90,.95),0 .6cqw 1.2cqw #000;opacity:0;pointer-events:none}
+.knock.go{animation:knock 1.6s ease-out}
+.wlcap{font-size:clamp(20px,2.6vw,30px)}
+@keyframes knock{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}22%{transform:translate(-52%,-50%) scale(1)}32%{transform:translate(-48%,-50%)}42%{transform:translate(-50%,-50%)}80%{opacity:1}100%{opacity:0}}
 /* chapter 2: dig rounds */
 .digwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .digpanel,.mapcard{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(rgba(12,16,48,.72),rgba(12,16,48,.9)),url(img/fereej.jpg) center/cover;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 2px rgba(255,210,122,.25);padding:18px;text-align:center}
@@ -119,6 +130,8 @@ button.magic{background:linear-gradient(135deg,#5b2fb8,#2a1f6e);border-color:#a9
 .map .tbl b{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);white-space:nowrap;font:400 18px Lalezar,sans-serif;color:#fff3d6}
 .map .bx{position:absolute;width:24%;transform:translate(-50%,-56%);transition:left 1.1s cubic-bezier(.5,0,.3,1),top 1.1s cubic-bezier(.5,0,.3,1);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 .maphint{margin:30px 0 0;color:#fff3d6;font-weight:700;font-size:16px}
+.rt{border-collapse:collapse;margin:8px 0;font-size:15px}.rt th,.rt td{padding:4px 8px;text-align:center;border-bottom:1px solid var(--line)}.rt input{width:58px;font:700 16px Tajawal,sans-serif;padding:3px 4px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);text-align:center}
+.fast{display:inline-block;margin-inline-start:8px;background:linear-gradient(#ff9f5a,#ff5a3d);color:#fff;border-radius:999px;padding:2px 12px;font:400 18px Lalezar,sans-serif;box-shadow:0 0 12px rgba(255,110,60,.7)}
 .durs{display:flex;flex-wrap:wrap;gap:10px 18px;margin:6px 0 4px}
 .durs label{display:flex;gap:6px;align-items:center;font-weight:700}
 .durs input{width:64px;font:700 16px Tajawal,sans-serif;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink)}
@@ -215,7 +228,21 @@ footer{color:var(--mute);font-size:14px}
 
 <main class="band">
   <section id="learn">
-    <div id="meet" class="stagebox">
+    <div id="welcome">
+      <div class="fereej wl" id="wlScene">
+        <span class="moon"></span>
+        <span class="glow" style="left:-1.7%;top:21%;width:18%;aspect-ratio:1"></span><span class="glow" style="left:86.5%;top:27.4%;width:16%;aspect-ratio:1;animation-delay:.4s"></span>
+        <div class="wlrow" id="wlRow"></div>
+        <div class="knock" id="knockFx" aria-hidden="true">طَقْ! طَقْ!</div>
+      </div>
+      <div class="cap wlcap" id="wlCap" aria-live="polite">مرحبًا بكم في فريج الضيوف!</div>
+      <div class="ctrls">
+        <button class="act primary" id="wKnock">🚪 من يطرق الباب؟</button>
+        <button class="act magic" id="wOpen" disabled>✨ افتح الباب</button>
+        <button class="act" id="wGo" disabled>هيا نتعرّف عليهم ←</button>
+      </div>
+    </div>
+    <div id="meet" class="stagebox" hidden>
       <div id="meetStage"></div>
       <div class="cap" id="meetCap" aria-live="polite"></div>
       <div class="avatars" id="avatars"></div>
@@ -235,8 +262,10 @@ footer{color:var(--mute);font-size:14px}
       <div class="flash" id="vflash"></div>
     </div>
     <details class="guide">
-      <summary>دليل المعلم: التعارف</summary>
+      <summary>دليل المعلم: التهيئة والتعارف</summary>
       <ul>
+        <li><b>التهيئة:</b> «يا أبطال، أنا اليوم مضيف فريج الضيوف… اسمعوا!» ثم اضغط «من يطرق الباب؟» واسأل: «من تتوقعون يطرق بابنا؟».</li>
+        <li>اضغط «افتح الباب» فتظهر أربعة ظلال: «وصل إلى فريجنا أربعة ضيوف، وكل ضيف يعمل عملًا مهمًا. انتبهوا جيدًا… هؤلاء الضيوف يحبّون الألغاز!» ثم «هيا نتعرّف عليهم».</li>
         <li>بعد كل ضيف: أشِر إلى الدائرة الصفراء واسأل «ما هذه الأداة؟»، ثم إلى الإطار الأزرق واسأل «أين يعمل؟».</li>
         <li>اطلب من الصف ترديد اسم المهنة بعد الضيف.</li>
         <li>بعد الاختفاء قل بدهشة: «لقد اختفى ضيوفنا! لكنهم تركوا لنا رسالة…»، ثم شغّل رسالة الضيوف ووزّع الصناديق.</li>
@@ -264,11 +293,8 @@ footer{color:var(--mute);font-size:14px}
     <div class="finale" id="finale" hidden>انتهت الجولات! مرّت كل مجموعة على الصناديق الأربعة<div class="ctrls"><button class="act magic" id="toReveal">هيا نكشف: ماذا وجدنا؟</button></div></div>
     <details class="guide">
       <summary>دليل المعلم وضبط الوقت</summary>
-      <div class="durs">
-        <label>نقّبوا <input type="number" id="d0" min="5" max="120" value="18"> ث</label>
-        <label>تناقشوا والصقوا <input type="number" id="d1" min="5" max="120" value="14"> ث</label>
-        <label>أرجعوا ومرّروا <input type="number" id="d2" min="3" max="60" value="8"> ث</label>
-      </div>
+      <table class="rt"><thead><tr><th>الجولة</th><th>نقّبوا</th><th>تناقشوا والصقوا</th><th>أرجعوا ومرّروا</th><th>المجموع</th></tr></thead><tbody id="rtb"></tbody></table>
+      <p class="note" style="text-align:start">كل جولة أسرع من التي قبلها، لأن التلاميذ يتعلّمون طريقة اللعب. الأوقات بالثواني ويمكن تعديلها.</p>
       <ul>
         <li>اتفق مع المجموعات قبل البدء على اتجاه التمرير (مع عقارب الساعة كما في الخريطة).</li>
         <li>في «نقّبوا» يحفر التلاميذ بهدوء ويشاهدون الأدوات. في «تناقشوا والصقوا» تتفق المجموعة وتلصق وجه الضيف في مربع لون الصندوق.</li>
@@ -354,10 +380,20 @@ function sound(k){const c=ac();if(!c)return;const n=c.currentTime+.05;
  else if(k==='poof'){noise(c,n,1.6,1800,.45,1);beep(c,1500,n,1.5,'sine',.25,110)}
  else if(k==='door'){beep(c,330,n,.25,'triangle',.25);beep(c,262,n+.22,.35,'triangle',.25)}
  else if(k==='creak'){beep(c,180,n,.9,'sawtooth',.05,120);beep(c,240,n+.15,.7,'square',.02,150);noise(c,n,1,700,.12,1);[784,988,1175].forEach((f,i)=>beep(c,f,n+.75+i*.09,.5,'sine',.12))}
+ else if(k==='knock')[0,.32,.64].forEach(d=>{beep(c,95,n+d,.22,'sine',.9,55);noise(c,n+d,.09,420,.8)})
+ else if(k==='sparkle')[1047,1319,1568,2093,2637].forEach((f,i)=>beep(c,f,n+i*.07,.5,'sine',.16))
  else if(k==='pop')beep(c,600,n,.18,'sine',.3,1100);
  else if(k==='back')[523,659,784,1047,1319].forEach((f,i)=>beep(c,f,n+i*.11,.45,'triangle',.28))}
 function confetti(){const box=document.createElement('div');box.className='conf';const cs=['#e63946','#ffc800','#1e5eff','#2a9d8f','#f4a261'];for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=cs[i%5];e.style.animationDelay=Math.random()*.6+'s';box.appendChild(e)}document.body.appendChild(box);setTimeout(()=>box.remove(),3600)}
 
+/* opening hook */
+function welcome(){stop();$('welcome').hidden=false;$('meet').hidden=true;$('vanish').hidden=true;$('wlScene').classList.remove('in');
+ $('wlRow').innerHTML=G.map(g=>`<div><img src="img/${g.id}_sil.png" alt=""><q>؟</q></div>`).join('');
+ $('wlCap').textContent='مرحبًا بكم في فريج الضيوف!';$('wKnock').disabled=false;$('wOpen').disabled=true;$('wGo').disabled=true}
+$('wKnock').onclick=()=>{sound('knock');const k=$('knockFx');k.classList.remove('go');void k.offsetWidth;k.classList.add('go');$('wlScene').classList.add('shake');later(()=>$('wlScene').classList.remove('shake'),1000);
+ $('wlCap').textContent='طَقْ… طَقْ… من يطرق باب فريجنا؟';$('wOpen').disabled=false};
+$('wOpen').onclick=()=>{sound('sparkle');$('wlScene').classList.add('in');$('wlCap').textContent='وصل إلى فريجنا أربعة ضيوف! كل ضيف يعمل عملًا مهمًا… من هم يا ترى؟';$('wGo').disabled=false};
+$('wGo').onclick=()=>{$('welcome').hidden=true;$('meet').hidden=false;mi=0;meet(true)};
 /* chapter 1: meet the guests */
 let mi=0,mst=null;
 $('avatars').innerHTML=G.map((g,i)=>`<button class="avatar" data-i="${i}" aria-label="${g.name}"><img src="img/${g.id}.png" alt=""></button>`).join('');
@@ -384,6 +420,7 @@ $('msg').onclick=()=>{stop();$('msg').hidden=true;$('toGame').hidden=true;$('vTi
  later(()=>step(0),500)};
 $('toGame').onclick=()=>go('dig');
 
+const AR=['١','٢','٣','٤','٥','٦','٧','٨'];const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 /* box colours: red=teacher, blue=bank, green=pilot, yellow=baker */
 const BX=[{name:'الأحمر',c:'#e63946',d:'#97202a',g:0},{name:'الأزرق',c:'#2f6fe4',d:'#1b3f8f',g:1},{name:'الأخضر',c:'#2a9d55',d:'#176336',g:2},{name:'الأصفر',c:'#f6c431',d:'#b0800c',g:3}];
 function chest(b){return `<svg class="chest" viewBox="0 0 200 175" aria-hidden="true"><ellipse cx="100" cy="168" rx="86" ry="7" fill="rgba(0,0,0,.35)"/>
@@ -397,13 +434,16 @@ function chest(b){return `<svg class="chest" viewBox="0 0 200 175" aria-hidden="
 const PH=[{name:'نقّبوا!',sub:'احفروا بهدوء، وأخرجوا الأدوات، وشاهدوها جيدًا',c:'#ffc94d'},{name:'تناقشوا والصقوا!',sub:'اتفقوا: لمن هذه الأدوات؟ والصقوا وجه الضيف في مربع لون الصندوق',c:'#7ee0a1'},{name:'أرجعوا ومرّروا!',sub:'ادفنوا الأدوات في الصندوق، ومرّروه إلى المجموعة التالية',c:'#7fb2ff'}];
 const SL=[[73,24],[73,76],[27,76],[27,24]];
 const D={round:0,phase:-1,dur:0,el:0,t0:0,paused:true,raf:0,dig:0,last:-1,off:0};
-function durs(){return [0,1,2].map(i=>Math.max(3,+$('d'+i).value||[18,14,8][i]))}
-function rounds(){$('rounds').innerHTML=[0,1,2,3].map(i=>`<i class="${i<D.round||(i===D.round&&D.phase===2&&D.done)?'on':''}${i===D.round&&D.phase>=0?' now':''}"></i>`).join('')+`<span>الجولة ${Math.min(D.round+1,4)} من ٤</span>`}
+const RD=[[22,16,10],[18,14,8],[15,12,7],[12,10,6]];
+$('rtb').innerHTML=RD.map((r,i)=>`<tr><td>${AR[i]}</td>${r.map((v,p)=>`<td><input type="number" id="d${i}${p}" min="3" max="120" value="${v}" aria-label="الجولة ${i+1}، الخطوة ${p+1}"></td>`).join('')}<td id="dt${i}"></td></tr>`).join('');
+function durs(r){r=Math.min(3,r||0);return [0,1,2].map(p=>Math.max(3,+$('d'+r+p).value||RD[r][p]))}
+function rtSum(){RD.forEach((_,i)=>{const t=durs(i).reduce((a,b)=>a+b,0);$('dt'+i).textContent=toAr(t)+' ث'})}
+function rounds(){$('rounds').innerHTML=[0,1,2,3].map(i=>`<i class="${i<D.round||(i===D.round&&D.phase===2&&D.done)?'on':''}${i===D.round&&D.phase>=0?' now':''}"></i>`).join('')+`<span>الجولة ${toAr(Math.min(D.round+1,4))} من ٤</span>`+(D.round>0&&D.round<4?`<span class="fast">⚡ ${D.phase<0?'الجولة التالية أسرع!':'أسرع!'}</span>`:'')}
 function map(){let s=`<svg class="arrow" viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd27a"/></marker></defs>${[0,1,2,3].map(k=>{const a1=(-45+k*90+14)*Math.PI/180,a2=(-45+k*90+76)*Math.PI/180;return `<path d="M${50+40*Math.cos(a1)} ${50+40*Math.sin(a1)}A40 40 0 0 1 ${50+40*Math.cos(a2)} ${50+40*Math.sin(a2)}" fill="none" stroke="#ffd27a" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#ah)"/>`}).join('')}</svg>`;
  s+=SL.map((p,i)=>`<div class="tbl" style="left:${p[0]}%;top:${p[1]}%"><b>المجموعة ${AR[i]}</b></div>`).join('');
  s+=BX.map((b,i)=>{const p=SL[(i+D.off)%4];return `<div class="bx" id="bx${i}" style="left:${p[0]}%;top:${p[1]}%">${chest(b)}</div>`}).join('');
  $('map').innerHTML=s}
-const AR=['١','٢','٣','٤','٥','٦','٧','٨'];const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
 function moveBoxes(){D.off++;BX.forEach((b,i)=>{const p=SL[(i+D.off)%4],e=$('bx'+i);if(e){e.style.left=p[0]+'%';e.style.top=p[1]+'%'}});const m=$('map');m.classList.remove('spin');void m.offsetWidth;m.classList.add('spin')}
 function digSnd(on){clearInterval(D.dig);if(on)D.dig=setInterval(()=>{const c=ac();if(c){const n=c.currentTime;noise(c,n,.09+Math.random()*.08,900+Math.random()*1600,.09)}},330)}
 function showPhase(){const p=PH[D.phase];const dp=$('digpanel');dp.style.setProperty('--pc',p?p.c:'#ffc94d');
@@ -413,7 +453,7 @@ function ring(left){const f=D.dur?left/D.dur:1;$('rbar').style.strokeDashoffset=
 function tick(){if(D.paused)return;const now=performance.now();const el=D.el+(now-D.t0)/1000;const left=Math.max(0,D.dur-el);ring(left);const s=Math.ceil(left);
  if(s!==D.last){D.last=s;if(s<=3&&s>0){const c=ac();c&&beep(c,1000,c.currentTime,.12,'sine',.25)}}
  if(left<=0){nextPhase();return}D.raf=requestAnimationFrame(tick)}
-function startPhase(){const d=durs();D.dur=d[D.phase];D.el=0;D.t0=performance.now();D.paused=false;D.last=-1;showPhase();
+function startPhase(){const d=durs(D.round);D.dur=d[D.phase];D.el=0;D.t0=performance.now();D.paused=false;D.last=-1;showPhase();
  const c=ac();if(c){const n=c.currentTime+.03;if(D.phase===0)[523,784].forEach((f,i)=>beep(c,f,n+i*.14,.35,'triangle',.3));if(D.phase===1)[659,880,1047].forEach((f,i)=>beep(c,f,n+i*.12,.35,'triangle',.28));if(D.phase===2){for(let i=0;i<3;i++){beep(c,988,n+i*.28,.4,'triangle',.35);beep(c,1480,n+i*.28,.3,'sine',.12)}noise(c,n+.2,.8,1200,.15,1)}}
  digSnd(D.phase===0);if(D.phase===2)setTimeout(moveBoxes,500);
  $('dPause').disabled=false;$('dSkip').disabled=false;$('dStart').disabled=true;$('dPause').textContent='⏸ إيقاف مؤقت';cancelAnimationFrame(D.raf);D.raf=requestAnimationFrame(tick)}
@@ -424,13 +464,13 @@ function endRound(){D.paused=true;D.done=true;rounds();D.round++;D.phase=-1;D.do
  else{$('phaseName').textContent='انتهت الجولة '+AR[D.round-1];$('phaseSub').textContent='هل وصل كل صندوق إلى المجموعة التالية؟';document.querySelectorAll('#steps span').forEach(e=>e.classList.remove('on'));$('dStart').disabled=false;$('dStart').textContent='▶ ابدأ الجولة '+AR[D.round];rounds()}}
 function digHalt(){cancelAnimationFrame(D.raf);digSnd(false);if(!D.paused&&D.phase>=0){D.el+=(performance.now()-D.t0)/1000;D.paused=true;$('dPause').textContent='▶ استمر'}}
 function digReset(){digHalt();Object.assign(D,{round:0,phase:-1,dur:0,el:0,paused:true,off:0,done:false});$('dStart').hidden=false;$('dStart').disabled=false;$('dStart').textContent='▶ ابدأ الجولة ١';$('dPause').disabled=true;$('dSkip').disabled=true;$('finale').hidden=true;
- $('phaseName').textContent='مستعدون؟';$('phaseSub').textContent='كل مجموعة أمامها صندوق. عندما تبدأ الجولة نحفر ونكتشف الأدوات.';$('digpanel').style.removeProperty('--pc');document.querySelectorAll('#steps span').forEach(e=>e.classList.remove('on'));ring(durs()[0]);D.dur=0;$('rbar').style.strokeDashoffset=0;$('rnum').textContent=toAr(durs()[0]);map();rounds()}
+ $('phaseName').textContent='مستعدون؟';$('phaseSub').textContent='كل مجموعة أمامها صندوق. عندما تبدأ الجولة نحفر ونكتشف الأدوات.';$('digpanel').style.removeProperty('--pc');document.querySelectorAll('#steps span').forEach(e=>e.classList.remove('on'));ring(0);D.dur=0;$('rbar').style.strokeDashoffset=0;$('rnum').textContent=toAr(durs(0)[0]);map();rounds()}
 $('dStart').onclick=()=>{if(D.round>=4)return;D.phase=0;startPhase()};
 $('dPause').onclick=()=>{if(D.phase<0)return;if(D.paused){D.paused=false;D.t0=performance.now();$('dPause').textContent='⏸ إيقاف مؤقت';digSnd(D.phase===0);D.raf=requestAnimationFrame(tick)}else digHalt()};
 $('dSkip').onclick=()=>{if(D.phase>=0){D.paused=false;nextPhase()}};
 $('dReset').onclick=digReset;
 $('toReveal').onclick=()=>go('reveal');
-['d0','d1','d2'].forEach(id=>$(id).addEventListener('change',()=>{if(D.phase<0)$('rnum').textContent=toAr(durs()[0])}));
+$('rtb').addEventListener('change',()=>{rtSum();if(D.phase<0&&D.round<4)$('rnum').textContent=toAr(durs(D.round)[0])});rtSum();
 
 /* chapter 3: what did we find? */
 const RX=[84.9,66.5,48.1,29.7];const opened=new Set();let sel=-1,usedG=[],rvCur=-1,rst=null;
@@ -462,14 +502,14 @@ $('rvAgain').onclick=()=>{$('rvWin').hidden=true;$('rvMain').hidden=false;rvScen
 $('rvReset').onclick=()=>{stop();opened.clear();sel=-1;usedG=[];$('rvWin').hidden=true;$('rvOpen').hidden=true;$('rvMain').hidden=false;rvScene()};
 
 function go(m){stop();document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.m===m?'true':'false'));digHalt();['learn','dig','reveal'].forEach(k=>$(k).hidden=k!==m);
- if(m==='learn'){$('meet').hidden=false;$('vanish').hidden=true;meet(false)}
+ if(m==='learn'){mi=0;meet(false);welcome()}
  if(m==='dig'&&D.phase<0&&D.round===0)digReset();
  if(m==='reveal'){$('rvOpen').hidden=true;$('rvWin').hidden=true;$('rvMain').hidden=false;rvScene()}}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)go(b.dataset.m)});
 
 ['fereej.jpg'].forEach(f=>{const im=new Image();im.src='img/'+f});
 G.forEach(g=>['place_'+g.id+'.jpg',g.id+'.png',g.id+'_sil.png','tool_'+g.id+'.png'].forEach(f=>{const im=new Image();im.src='img/'+f}));
-meet(false);
+meet(false);welcome();
 try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
 }
 </script>
