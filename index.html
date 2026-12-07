@@ -434,7 +434,7 @@ function chest(b){return `<svg class="chest" viewBox="0 0 200 175" aria-hidden="
 const PH=[{name:'نقّبوا!',sub:'احفروا بهدوء، وأخرجوا الأدوات، وشاهدوها جيدًا',c:'#ffc94d'},{name:'تناقشوا والصقوا!',sub:'اتفقوا: لمن هذه الأدوات؟ والصقوا وجه الضيف في مربع لون الصندوق',c:'#7ee0a1'},{name:'أرجعوا ومرّروا!',sub:'ادفنوا الأدوات في الصندوق، ومرّروه إلى المجموعة التالية',c:'#7fb2ff'}];
 const SL=[[73,24],[73,76],[27,76],[27,24]];
 const D={round:0,phase:-1,dur:0,el:0,t0:0,paused:true,raf:0,dig:0,last:-1,off:0};
-const RD=[[22,16,10],[18,14,8],[15,12,7],[12,10,6]];
+const RD=[[15,10,6],[12,8,5],[10,7,5],[8,6,5]];
 $('rtb').innerHTML=RD.map((r,i)=>`<tr><td>${AR[i]}</td>${r.map((v,p)=>`<td><input type="number" id="d${i}${p}" min="3" max="120" value="${v}" aria-label="الجولة ${i+1}، الخطوة ${p+1}"></td>`).join('')}<td id="dt${i}"></td></tr>`).join('');
 function durs(r){r=Math.min(3,r||0);return [0,1,2].map(p=>Math.max(3,+$('d'+r+p).value||RD[r][p]))}
 function rtSum(){RD.forEach((_,i)=>{const t=durs(i).reduce((a,b)=>a+b,0);$('dt'+i).textContent=toAr(t)+' ث'})}
