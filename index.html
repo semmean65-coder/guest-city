@@ -345,10 +345,10 @@ footer{color:var(--mute);font-size:14px}
       <summary>دليل المعلم: الكشف</summary>
       <div class="durs"><label>عدد المجموعات <input type="number" id="nGroups" min="2" max="8" value="4"></label></div>
       <ul>
-        <li>اضغط صندوقًا واسأل: «الصندوق الأحمر… ماذا وجدنا؟».</li>
-        <li>«١، ٢، ٣ ارفعوا العصي!»: تنظر كل مجموعة إلى ورقتها وترفع عصا وجه الضيف.</li>
-        <li>«أحسنتم! ما اسم المهنة؟»: يقف تلميذ ويسمّي المهنة (يمكن اختيار المجموعة بالفانوس، دون تكرار).</li>
-        <li>«افتح الصندوق»: ينفتح ويظهر الضيف بأداته ومكان عمله ويقول «لقد عدت!».</li>
+        <li>اضغط صندوقًا فتظهر أدواته، واسأل: «مَن يعمل بهذه الأدوات؟».</li>
+        <li>«اختر مجموعة»: يختار الفانوس مجموعة دون تكرار، فيقف تلميذ منها ويسمّي صاحب المهنة.</li>
+        <li>«١، ٢، ٣… ارفعوا البطاقات!»: تقيّم المجموعات الأخرى الإجابة بالبطاقة الخضراء (أتفق) أو الحمراء (لا أتفق).</li>
+        <li>«افتح الصندوق»: ينفتح ويعود الضيف ويقول «لقد عدت!»، ثم قدّم تغذية راجعة على الإجابة.</li>
       </ul>
     </details>
   </section>
@@ -495,7 +495,7 @@ function rvScene(){let s=`<div class="fereej rv${sel>=0?' pick':''}" id="rvScene
 function rvBar(){const b=BX[sel];let h;
  if(sel<0)h=`<div class="rvq">${opened.size<4?'اختر صندوقًا… ماذا وجدنا؟':'فُتحت كل الصناديق!'}</div>${opened.size===4?'<div class="ctrls"><button class="act magic" id="rvFinal">🎉 احتفلوا بعودة الضيوف</button></div>':''}`;
  else h=`<div class="rvq" id="rvq"><span class="sw" style="background:${b.c}"></span>الصندوق ${b.name}… مَن يعمل بهذه الأدوات؟</div>
- <div class="ctrls"><button class="act" id="rv3">🏮 اختر مجموعة</button><button class="act" id="rv1">لنتأكّد… ١، ٢، ٣ ارفعوا العصي!</button><button class="act magic" id="rv4">✨ افتح الصندوق</button><button class="act" id="rv0">إلغاء</button></div>`;
+ <div class="ctrls"><button class="act" id="rv3">🏮 اختر مجموعة</button><button class="act" id="rv1">١، ٢، ٣… ارفعوا البطاقات!</button><button class="act magic" id="rv4">✨ افتح الصندوق</button><button class="act" id="rv0">إلغاء</button></div>`;
  $('rvBar').innerHTML=h}
 function rvSelect(i){if(opened.has(i))return;stop();sel=i;sound('pop');rvScene()}
 function countdown(){const cd=$('cd');const c=ac();let k=0;const w=['١','٢','٣','ارفعوا!'];const run=()=>{if(k>=w.length)return;cd.textContent=w[k];cd.style.fontSize=k===3?'9cqw':'';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');c&&beep(c,k===3?1320:660,c.currentTime,.25,'triangle',.35);k++;later(run,850)};run()}
