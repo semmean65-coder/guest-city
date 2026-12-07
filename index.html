@@ -153,7 +153,8 @@ button.magic{background:linear-gradient(135deg,#5b2fb8,#2a1f6e);border-color:#a9
 .rv .ch .gst{position:absolute;bottom:42%;left:50%;height:215%;width:auto;transform:translate(-50%,30%) scale(.3);opacity:0;transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .4s;pointer-events:none}
 .rv .ch.done .gst{opacity:1;transform:translate(-50%,0) scale(1)}
 .rv .ch .tl{position:absolute;bottom:62%;left:50%;width:70%;transform:translate(-50%,40%) scale(.2);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .3s;pointer-events:none;filter:drop-shadow(0 0 1.2cqw rgba(255,220,120,.9))}
-.rv .ch.open:not(.done) .tl{opacity:1;transform:translate(-50%,-30%) scale(1)}
+.rv .ch.open:not(.done) .tl,.rv .ch.sel .tl{opacity:1;transform:translate(-50%,-30%) scale(1)}
+.rv .ch.sel .tl{width:130%;transform:translate(-50%,-34%) scale(1)}
 .rv .ch.done .lbl{opacity:0}
 .rv .ch .nm{position:absolute;z-index:2;left:50%;bottom:0;transform:translate(-50%,0);white-space:nowrap;background:linear-gradient(var(--amber1),var(--amber2));color:#3a1a05;font:400 1.5cqw/1.3 Lalezar,sans-serif;padding:.3cqw 1cqw .05cqw;border-radius:999px;border:.2cqw solid #fff3d0;opacity:0;transition:opacity .4s .5s}
 .rv .ch.done .nm{opacity:1}
@@ -169,6 +170,12 @@ button.magic{background:linear-gradient(135deg,#5b2fb8,#2a1f6e);border-color:#a9
 .grp{display:inline-block;font:400 28px Lalezar,sans-serif;color:#3a1a05;background:linear-gradient(var(--amber1),var(--amber2));border-radius:999px;padding:4px 18px 0;margin-inline-start:6px;box-shadow:0 0 16px rgba(255,190,70,.6)}
 .winbox{margin-top:12px;border-radius:24px;padding:18px 14px 22px;text-align:center;background:linear-gradient(rgba(12,16,48,.55),rgba(12,16,48,.8)),url(img/fereej.jpg) center/cover;box-shadow:0 0 0 2px rgba(255,210,122,.35)}
 .winbox .lineup .gc{opacity:1}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
+.pc{position:relative;aspect-ratio:3/4;border-radius:20px;background:rgba(255,255,255,.07);border:2px solid var(--line);display:grid;place-items:center;overflow:hidden;opacity:.25;transition:opacity .4s,border-color .4s,box-shadow .4s}
+.pc.on{opacity:1;border-color:var(--gold);box-shadow:0 0 22px rgba(255,201,77,.5)}.pc.seen{opacity:1}
+.pc .pt{width:78%;transition:transform .5s,opacity .4s}.pc .pg{position:absolute;bottom:0;height:86%;opacity:0;transform:translateY(12%);transition:all .6s cubic-bezier(.3,1.4,.5,1)}
+.pc.seen .pg{opacity:1;transform:none}.pc:not(.on):not(.seen) .pt{opacity:0}.pc:not(.on):not(.seen)::after{content:"؟";font:400 60px Lalezar,sans-serif;color:var(--gold)}.pc.seen .pt{transform:translate(-30%,-55%) scale(.45)}
+.pc b{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(var(--amber1),var(--amber2));color:#3a1a05;font:400 18px Lalezar,sans-serif;padding:2px 12px 0;border-radius:999px;opacity:0;transition:opacity .4s .4s}.pc.seen b{opacity:1}
 .winbox h2{font:400 clamp(30px,4vw,48px)/1.15 Lalezar,sans-serif;color:var(--sun);margin:10px 0 2px}
 .winbox p{margin:4px 0;font-size:clamp(18px,2vw,24px);font-weight:800;color:#fff3d6}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(90deg)}}
@@ -280,7 +287,7 @@ footer{color:var(--mute);font-size:14px}
         <div class="ringbox"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rtrack" cx="60" cy="60" r="54"/><circle class="rbar" id="rbar" cx="60" cy="60" r="54"/></svg><div class="rnum" id="rnum" aria-live="off"></div></div>
         <div class="phase" id="phaseName">مستعدون؟</div>
         <div class="phasesub" id="phaseSub" aria-live="polite">كل مجموعة أمامها صندوق. عندما تبدأ الجولة نحفر ونكتشف الأدوات.</div>
-        <div class="steps" id="steps"><span>١. نقّبوا</span><span>٢. تناقشوا والصقوا</span><span>٣. أرجعوا ومرّروا</span></div>
+        <div class="steps" id="steps"><span>١. نقّبوا</span><span>٢. سمّوا والصقوا</span><span>٣. أرجعوا ومرّروا</span></div>
       </div>
       <div class="mapcard"><div class="map" id="map"></div><p class="maphint">بعد كل جولة ينتقل الصندوق إلى المجموعة التالية مع عقارب الساعة</p></div>
     </div>
@@ -293,7 +300,7 @@ footer{color:var(--mute);font-size:14px}
     <div class="finale" id="finale" hidden>انتهت الجولات! مرّت كل مجموعة على الصناديق الأربعة<div class="ctrls"><button class="act magic" id="toReveal">هيا نكشف: ماذا وجدنا؟</button></div></div>
     <details class="guide">
       <summary>دليل المعلم وضبط الوقت</summary>
-      <table class="rt"><thead><tr><th>الجولة</th><th>نقّبوا</th><th>تناقشوا والصقوا</th><th>أرجعوا ومرّروا</th><th>المجموع</th></tr></thead><tbody id="rtb"></tbody></table>
+      <table class="rt"><thead><tr><th>الجولة</th><th>نقّبوا</th><th>سمّوا والصقوا</th><th>أرجعوا ومرّروا</th><th>المجموع</th></tr></thead><tbody id="rtb"></tbody></table>
       <p class="note" style="text-align:start">كل جولة أسرع من التي قبلها، لأن التلاميذ يتعلّمون طريقة اللعب. الأوقات بالثواني ويمكن تعديلها.</p>
       <ul>
         <li>اتفق مع المجموعات قبل البدء على اتجاه التمرير (مع عقارب الساعة كما في الخريطة).</li>
@@ -321,11 +328,18 @@ footer{color:var(--mute);font-size:14px}
       </div>
     </div>
     <div id="rvWin" class="winbox" hidden>
+      <div id="parade">
+        <div class="pgrid" id="pgrid"></div>
+        <h2 id="pq">هذه أدوات مَن؟</h2>
+        <div class="ctrls"><button class="act primary" id="pNext">أظهر صاحب الأدوات</button></div>
+      </div>
+      <div id="winEnd" hidden>
       <div class="lineup" id="winLine"></div>
       <h2>عاد جميع الضيوف!</h2>
       <p>المعلمة، وموظفة المصرف، والطيّار، والخبّاز… كل مهنة مهمة، ونحترم كل من يعمل.</p>
       <p>👍 ارفع إبهامك إذا عرفت المهن</p>
       <div class="ctrls"><button class="act" id="rvAgain">العودة إلى الصناديق</button></div>
+      </div>
     </div>
     <details class="guide">
       <summary>دليل المعلم: الكشف</summary>
@@ -340,16 +354,16 @@ footer{color:var(--mute);font-size:14px}
   </section>
 </main>
 
-<footer class="band">الهدف: أن يسمّي التلميذ المهنة عند استخراج أدواتها من صندوق التنقيب، تسمية صحيحة، خلال 4 دقائق (التذكّر). </footer>
+<footer class="band">الهدف: أن يسمّي التلميذ ثلاثةً على الأقل من أصحاب المهن الأربعة عند عرض أدواتهم، تسميةً صحيحة، خلال 5 دقائق (التذكّر). </footer>
 
 <script>
 {
 const DOOR='أَنَا هُنَا خَلْفَ الْبَابِ! هَذِهِ أَدَاتِي… وَهَذَا مَكَانُ عَمَلِي… تَذَكَّرُونِي لِأَعُودَ: مَنْ أَنَا؟';
 const G=[
- {id:'teacher',name:'المعلمة',f:1,col:'#e63946',snd:'bell',intro:'أَنَا الْمُعَلِّمَةُ، أَسْتَخْدِمُ الْكِتَابَ وَقَلَمَ السَّبُّورَةِ، وَأَعْمَلُ فِي الْمَدْرَسَةِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الْمُعَلِّمَةُ!'},
- {id:'bank',name:'موظفة المصرف',f:1,col:'#2a9d8f',snd:'coins',intro:'أَنَا مُوَظَّفَةُ الْمَصْرِفِ، أَعُدُّ النُّقُودَ، وَأَعْمَلُ فِي الْمَصْرِفِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا مُوَظَّفَةُ الْمَصْرِفِ!'},
- {id:'pilot',name:'الطيّار',f:0,col:'#1e5eff',snd:'plane',intro:'أَنَا الطَّيَّارُ، أَقُودُ الطَّائِرَةَ، وَأَعْمَلُ فِي الْمَطَارِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الطَّيَّارُ!'},
- {id:'baker',name:'الخبّاز',f:0,col:'#f4a261',snd:'oven',intro:'أَنَا الْخَبَّازُ، أَصْنَعُ الْخُبْزَ مِنَ الْعَجِينِ، وَأَعْمَلُ فِي الْمَخْبَزِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الْخَبَّازُ!'}
+ {id:'teacher',name:'المعلمة',f:1,col:'#e63946',snd:'bell',intro:'أَنَا الْمُعَلِّمَةُ، أَسْتَخْدِمُ الْكِتَابَ وَقَلَمَ السَّبُّورَةِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الْمُعَلِّمَةُ!'},
+ {id:'bank',name:'موظفة المصرف',f:1,col:'#2a9d8f',snd:'coins',intro:'أَنَا مُوَظَّفَةُ الْمَصْرِفِ، أَسْتَخْدِمُ آلَةَ عَدِّ النُّقُودِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا مُوَظَّفَةُ الْمَصْرِفِ!'},
+ {id:'pilot',name:'الطيّار',f:0,col:'#1e5eff',snd:'plane',intro:'أَنَا الطَّيَّارُ، أَسْتَخْدِمُ مِقْوَدَ الطَّائِرَةِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الطَّيَّارُ!'},
+ {id:'baker',name:'الخبّاز',f:0,col:'#f4a261',snd:'oven',intro:'أَنَا الْخَبَّازُ، أَسْتَخْدِمُ الْفُرْنَ وَالْمِرْقَاقَ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الْخَبَّازُ!'}
 ];
 const DOORS=[2,0,3,1];
 const $=id=>document.getElementById(id);
@@ -397,15 +411,15 @@ $('wGo').onclick=()=>{$('welcome').hidden=true;$('meet').hidden=false;mi=0;meet(
 /* chapter 1: meet the guests */
 let mi=0,mst=null;
 $('avatars').innerHTML=G.map((g,i)=>`<button class="avatar" data-i="${i}" aria-label="${g.name}"><img src="img/${g.id}.png" alt=""></button>`).join('');
-function meet(play){stop();const g=G[mi];mst=stage($('meetStage'),g);set(mst,['p','c']);
- later(()=>set(mst,['p','c','t']),350);later(()=>set(mst,['p','c','t','f']),900);later(()=>set(mst,['p','c','t','f','n']),1300);
+function meet(play){stop();const g=G[mi];mst=stage($('meetStage'),g);set(mst,['c']);
+ later(()=>set(mst,['c','t']),350);later(()=>set(mst,['c','t','n']),1100);
  $('meetCap').textContent=g.intro;document.querySelectorAll('.avatar').forEach((a,i)=>a.classList.toggle('on',i===mi));
  $('prev').disabled=mi===0;const last=mi===G.length-1;$('next').hidden=last;$('poof').hidden=!last;
- if(play)later(()=>say(g,'intro',g.intro),500)}
+ if(play)later(()=>say(g,'tool',g.intro),500)}
 $('avatars').addEventListener('click',e=>{const b=e.target.closest('.avatar');if(b){mi=+b.dataset.i;meet(true)}});
 $('prev').onclick=()=>{if(mi>0){mi--;meet(true)}};
 $('next').onclick=()=>{if(mi<G.length-1){mi++;meet(true)}};
-$('hear').onclick=()=>say(G[mi],'intro',G[mi].intro);
+$('hear').onclick=()=>say(G[mi],'tool',G[mi].intro);
 $('poof').onclick=()=>{stop();$('meet').hidden=true;$('vanish').hidden=false;$('toGame').hidden=true;$('vTitle').textContent='ضيوفنا الأربعة';$('vText').textContent='المعلمة، وموظفة المصرف، والطيّار، والخبّاز… لكن ما هذا الصوت؟';
  $('lineup').innerHTML=G.map((g,i)=>`<div class="g" id="g${i}"><img class="gc" src="img/${g.id}.png" alt="${g.name}"><img class="gs" src="img/${g.id}_sil.png" alt=""></div>`).join('');
  later(()=>{sound('poof');$('lineup').classList.add('shake')},1200);
@@ -431,10 +445,10 @@ function chest(b){return `<svg class="chest" viewBox="0 0 200 175" aria-hidden="
 <g class="lid"><path d="M10 84V58Q10 22 100 22T190 58V84Z" fill="${b.c}" stroke="${b.d}" stroke-width="3"/><path d="M10 74h180v10H10z" fill="${b.d}"/><path d="M24 36q2-6 10-8v56H24z" fill="#f2c14e"/><path d="M176 36q-2-6-10-8v56h10z" fill="#f2c14e"/><path d="M40 40Q100 22 160 40" stroke="#fff" stroke-width="5" fill="none" opacity=".25" stroke-linecap="round"/></g></svg>`}
 
 /* chapter 2: dig rounds */
-const PH=[{name:'نقّبوا!',sub:'احفروا بهدوء، وأخرجوا الأدوات، وشاهدوها جيدًا',c:'#ffc94d'},{name:'تناقشوا والصقوا!',sub:'اتفقوا: لمن هذه الأدوات؟ والصقوا وجه الضيف في مربع لون الصندوق',c:'#7ee0a1'},{name:'أرجعوا ومرّروا!',sub:'ادفنوا الأدوات في الصندوق، ومرّروه إلى المجموعة التالية',c:'#7fb2ff'}];
+const PH=[{name:'نقّبوا!',sub:'احفروا بهدوء، وأخرجوا الأدوات، وشاهدوها جيدًا',c:'#ffc94d'},{name:'سمّوا والصقوا!',sub:'يسمّي كل واحد صاحب الأدوات بصوته، ثم نلصق وجه الضيف في مربع لون الصندوق',c:'#7ee0a1'},{name:'أرجعوا ومرّروا!',sub:'ادفنوا الأدوات في الصندوق، ومرّروه إلى المجموعة التالية',c:'#7fb2ff'}];
 const SL=[[73,24],[73,76],[27,76],[27,24]];
 const D={round:0,phase:-1,dur:0,el:0,t0:0,paused:true,raf:0,dig:0,last:-1,off:0};
-const RD=[[15,10,6],[12,8,5],[10,7,5],[8,6,5]];
+const RD=[[15,10,6],[12,8,5],[10,7,5],[8,7,5]];
 $('rtb').innerHTML=RD.map((r,i)=>`<tr><td>${AR[i]}</td>${r.map((v,p)=>`<td><input type="number" id="d${i}${p}" min="3" max="120" value="${v}" aria-label="الجولة ${i+1}، الخطوة ${p+1}"></td>`).join('')}<td id="dt${i}"></td></tr>`).join('');
 function durs(r){r=Math.min(3,r||0);return [0,1,2].map(p=>Math.max(3,+$('d'+r+p).value||RD[r][p]))}
 function rtSum(){RD.forEach((_,i)=>{const t=durs(i).reduce((a,b)=>a+b,0);$('dt'+i).textContent=toAr(t)+' ث'})}
@@ -480,24 +494,31 @@ function rvScene(){let s=`<div class="fereej rv${sel>=0?' pick':''}" id="rvScene
  s+=`<div class="cd" id="cd"></div></div>`;$('rvWrap').innerHTML=s;$('rvCount').textContent=`(فُتح ${opened.size} من 4)`;rvBar()}
 function rvBar(){const b=BX[sel];let h;
  if(sel<0)h=`<div class="rvq">${opened.size<4?'اختر صندوقًا… ماذا وجدنا؟':'فُتحت كل الصناديق!'}</div>${opened.size===4?'<div class="ctrls"><button class="act magic" id="rvFinal">🎉 احتفلوا بعودة الضيوف</button></div>':''}`;
- else h=`<div class="rvq" id="rvq"><span class="sw" style="background:${b.c}"></span>الصندوق ${b.name}… ماذا وجدنا؟</div>
- <div class="ctrls"><button class="act" id="rv1">١، ٢، ٣ ارفعوا العصي!</button><button class="act" id="rv2">أحسنتم! ما اسم المهنة؟</button><button class="act" id="rv3">🏮 اختر مجموعة</button><button class="act magic" id="rv4">✨ افتح الصندوق</button><button class="act" id="rv0">إلغاء</button></div>`;
+ else h=`<div class="rvq" id="rvq"><span class="sw" style="background:${b.c}"></span>الصندوق ${b.name}… هذه أدوات مَن؟</div>
+ <div class="ctrls"><button class="act" id="rv3">🏮 اختر مجموعة</button><button class="act" id="rv1">لنتأكّد… ١، ٢، ٣ ارفعوا العصي!</button><button class="act magic" id="rv4">✨ افتح الصندوق</button><button class="act" id="rv0">إلغاء</button></div>`;
  $('rvBar').innerHTML=h}
 function rvSelect(i){if(opened.has(i))return;stop();sel=i;sound('pop');rvScene()}
 function countdown(){const cd=$('cd');const c=ac();let k=0;const w=['١','٢','٣','ارفعوا!'];const run=()=>{if(k>=w.length)return;cd.textContent=w[k];cd.style.fontSize=k===3?'9cqw':'';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');c&&beep(c,k===3?1320:660,c.currentTime,.25,'triangle',.35);k++;later(run,850)};run()}
 function pickGroup(){const n=Math.min(8,Math.max(2,+$('nGroups').value||4));let left=[...Array(n).keys()].filter(x=>!usedG.includes(x));if(!left.length){usedG=[];left=[...Array(n).keys()]}
  const fin=left[Math.floor(Math.random()*left.length)];usedG.push(fin);const q=$('rvq');let t=0;const c=ac();
- const spin=()=>{const v=t<14?Math.floor(Math.random()*n):fin;q.innerHTML=`أحسنتم! ما اسم المهنة؟ <span class="grp">المجموعة ${AR[v]}</span>`;c&&beep(c,t<14?500+t*40:1200,c.currentTime,.08,'square',.06);if(t++<14)later(spin,60+t*12)};spin()}
+ const spin=()=>{const v=t<14?Math.floor(Math.random()*n):fin;q.innerHTML=`هذه أدوات مَن؟ <span class="grp">المجموعة ${AR[v]}</span>`;c&&beep(c,t<14?500+t*40:1200,c.currentTime,.08,'square',.06);if(t++<14)later(spin,60+t*12)};spin()}
 function rvOpenBox(){const i=sel;if(i<0)return;stop();const b=BX[i],g=G[b.g];const el=$('ch'+i);el.classList.add('open');sound('creak');later(()=>{sound(g.snd)},700);
- later(()=>{opened.add(i);rvCur=b.g;$('rvCount').textContent=`(فُتح ${opened.size} من 4)`;sel=-1;$('rvMain').hidden=true;$('rvOpen').hidden=false;rst=stage($('rvStage'),g);set(rst,['p','f','t']);$('rvCap').textContent='';
-  later(()=>{flash(rst);sound('back');confetti();set(rst,['p','f','t','c'])},700);later(()=>set(rst,['p','f','t','c','n']),1200);later(()=>{$('rvCap').textContent=g.back;say(g,'back',g.back)},1400)},2300)}
+ later(()=>{opened.add(i);rvCur=b.g;$('rvCount').textContent=`(فُتح ${opened.size} من 4)`;sel=-1;$('rvMain').hidden=true;$('rvOpen').hidden=false;rst=stage($('rvStage'),g);set(rst,['t']);$('rvCap').textContent='';
+  later(()=>{flash(rst);sound('back');confetti();set(rst,['t','c'])},700);later(()=>set(rst,['t','c','n']),1200);later(()=>{$('rvCap').textContent=g.back;say(g,'back',g.back)},1400)},2300)}
 $('rvWrap').addEventListener('click',e=>{const c=e.target.closest('.ch');if(c)rvSelect(+c.dataset.i)});
 $('rvBar').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
- if(t.id==='rv0'){sel=-1;rvScene()}else if(t.id==='rv1')countdown();else if(t.id==='rv2'){$('rvq').textContent='أحسنتم! إذن… ما اسم المهنة؟';const c=ac();c&&[784,1047].forEach((f,k)=>beep(c,f,c.currentTime+k*.1,.3,'sine',.25))}
+ if(t.id==='rv0'){sel=-1;rvScene()}else if(t.id==='rv1')countdown();else if(t.id==='rv2'){const c=ac();c&&[784,1047].forEach((f,k)=>beep(c,f,c.currentTime+k*.1,.3,'sine',.25))}
  else if(t.id==='rv3')pickGroup();else if(t.id==='rv4')rvOpenBox();else if(t.id==='rvFinal')rvWin()});
 $('rvHear').onclick=()=>{if(rvCur>=0)say(G[rvCur],'back',G[rvCur].back)};
 $('rvBack').onclick=()=>{stop();$('rvOpen').hidden=true;$('rvMain').hidden=false;rvScene();if(opened.size===4)later(rvWin,900)};
-function rvWin(){stop();$('rvMain').hidden=true;$('rvOpen').hidden=true;$('rvWin').hidden=false;$('winLine').innerHTML=G.map(g=>`<div class="g"><img class="gc" src="img/${g.id}.png" alt="${g.name}"></div>`).join('');confetti();sound('back')}
+let pi=0;
+function rvWin(){stop();$('rvMain').hidden=true;$('rvOpen').hidden=true;$('rvWin').hidden=false;$('parade').hidden=false;$('winEnd').hidden=true;pi=0;
+ $('pgrid').innerHTML=G.map((g,i)=>`<div class="pc${i===0?' on':''}" id="pc${i}"><img class="pg" src="img/${g.id}.png" alt=""><img class="pt" src="img/tool_${g.id}.png" alt="أدوات ${g.name}"><b>${g.name}</b></div>`).join('');
+ $('pq').textContent='هذه أدوات مَن؟';$('pNext').textContent='أظهر صاحب الأدوات';pst='ask';sound('pop')}
+function winEnd(){$('parade').hidden=true;$('winEnd').hidden=false;$('winLine').innerHTML=G.map(g=>`<div class="g"><img class="gc" src="img/${g.id}.png" alt="${g.name}"></div>`).join('');confetti();sound('back')}
+let pst='ask';
+$('pNext').onclick=()=>{if(pst==='ask'){$('pc'+pi).classList.add('seen');sound('sparkle');$('pq').textContent=G[pi].name;pst='shown';$('pNext').textContent=pi<G.length-1?'الأدوات التالية ←':'🎉 احتفلوا بعودة الضيوف';return}
+ pi++;if(pi>=G.length){winEnd();return}$('pc'+pi).classList.add('on');$('pq').textContent='هذه أدوات مَن؟';pst='ask';$('pNext').textContent='أظهر صاحب الأدوات';sound('pop')};
 $('rvAgain').onclick=()=>{$('rvWin').hidden=true;$('rvMain').hidden=false;rvScene()};
 $('rvReset').onclick=()=>{stop();opened.clear();sel=-1;usedG=[];$('rvWin').hidden=true;$('rvOpen').hidden=true;$('rvMain').hidden=false;rvScene()};
 
