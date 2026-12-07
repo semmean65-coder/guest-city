@@ -330,8 +330,8 @@ footer{color:var(--mute);font-size:14px}
     <div id="rvWin" class="winbox" hidden>
       <div id="parade">
         <div class="pgrid" id="pgrid"></div>
-        <h2 id="pq">هذه أدوات مَن؟</h2>
-        <div class="ctrls"><button class="act primary" id="pNext">أظهر صاحب الأدوات</button></div>
+        <h2 id="pq">مَن يعمل بهذه الأدوات؟</h2>
+        <div class="ctrls"><button class="act primary" id="pNext">أظهر صاحب المهنة</button></div>
       </div>
       <div id="winEnd" hidden>
       <div class="lineup" id="winLine"></div>
@@ -494,14 +494,14 @@ function rvScene(){let s=`<div class="fereej rv${sel>=0?' pick':''}" id="rvScene
  s+=`<div class="cd" id="cd"></div></div>`;$('rvWrap').innerHTML=s;$('rvCount').textContent=`(فُتح ${opened.size} من 4)`;rvBar()}
 function rvBar(){const b=BX[sel];let h;
  if(sel<0)h=`<div class="rvq">${opened.size<4?'اختر صندوقًا… ماذا وجدنا؟':'فُتحت كل الصناديق!'}</div>${opened.size===4?'<div class="ctrls"><button class="act magic" id="rvFinal">🎉 احتفلوا بعودة الضيوف</button></div>':''}`;
- else h=`<div class="rvq" id="rvq"><span class="sw" style="background:${b.c}"></span>الصندوق ${b.name}… هذه أدوات مَن؟</div>
+ else h=`<div class="rvq" id="rvq"><span class="sw" style="background:${b.c}"></span>الصندوق ${b.name}… مَن يعمل بهذه الأدوات؟</div>
  <div class="ctrls"><button class="act" id="rv3">🏮 اختر مجموعة</button><button class="act" id="rv1">لنتأكّد… ١، ٢، ٣ ارفعوا العصي!</button><button class="act magic" id="rv4">✨ افتح الصندوق</button><button class="act" id="rv0">إلغاء</button></div>`;
  $('rvBar').innerHTML=h}
 function rvSelect(i){if(opened.has(i))return;stop();sel=i;sound('pop');rvScene()}
 function countdown(){const cd=$('cd');const c=ac();let k=0;const w=['١','٢','٣','ارفعوا!'];const run=()=>{if(k>=w.length)return;cd.textContent=w[k];cd.style.fontSize=k===3?'9cqw':'';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');c&&beep(c,k===3?1320:660,c.currentTime,.25,'triangle',.35);k++;later(run,850)};run()}
 function pickGroup(){const n=Math.min(8,Math.max(2,+$('nGroups').value||4));let left=[...Array(n).keys()].filter(x=>!usedG.includes(x));if(!left.length){usedG=[];left=[...Array(n).keys()]}
  const fin=left[Math.floor(Math.random()*left.length)];usedG.push(fin);const q=$('rvq');let t=0;const c=ac();
- const spin=()=>{const v=t<14?Math.floor(Math.random()*n):fin;q.innerHTML=`هذه أدوات مَن؟ <span class="grp">المجموعة ${AR[v]}</span>`;c&&beep(c,t<14?500+t*40:1200,c.currentTime,.08,'square',.06);if(t++<14)later(spin,60+t*12)};spin()}
+ const spin=()=>{const v=t<14?Math.floor(Math.random()*n):fin;q.innerHTML=`مَن يعمل بهذه الأدوات؟ <span class="grp">المجموعة ${AR[v]}</span>`;c&&beep(c,t<14?500+t*40:1200,c.currentTime,.08,'square',.06);if(t++<14)later(spin,60+t*12)};spin()}
 function rvOpenBox(){const i=sel;if(i<0)return;stop();const b=BX[i],g=G[b.g];const el=$('ch'+i);el.classList.add('open');sound('creak');later(()=>{sound(g.snd)},700);
  later(()=>{opened.add(i);rvCur=b.g;$('rvCount').textContent=`(فُتح ${opened.size} من 4)`;sel=-1;$('rvMain').hidden=true;$('rvOpen').hidden=false;rst=stage($('rvStage'),g);set(rst,['t']);$('rvCap').textContent='';
   later(()=>{flash(rst);sound('back');confetti();set(rst,['t','c'])},700);later(()=>set(rst,['t','c','n']),1200);later(()=>{$('rvCap').textContent=g.back;say(g,'back',g.back)},1400)},2300)}
@@ -514,11 +514,11 @@ $('rvBack').onclick=()=>{stop();$('rvOpen').hidden=true;$('rvMain').hidden=false
 let pi=0;
 function rvWin(){stop();$('rvMain').hidden=true;$('rvOpen').hidden=true;$('rvWin').hidden=false;$('parade').hidden=false;$('winEnd').hidden=true;pi=0;
  $('pgrid').innerHTML=G.map((g,i)=>`<div class="pc${i===0?' on':''}" id="pc${i}"><img class="pg" src="img/${g.id}.png" alt=""><img class="pt" src="img/tool_${g.id}.png" alt="أدوات ${g.name}"><b>${g.name}</b></div>`).join('');
- $('pq').textContent='هذه أدوات مَن؟';$('pNext').textContent='أظهر صاحب الأدوات';pst='ask';sound('pop')}
+ $('pq').textContent='مَن يعمل بهذه الأدوات؟';$('pNext').textContent='أظهر صاحب المهنة';pst='ask';sound('pop')}
 function winEnd(){$('parade').hidden=true;$('winEnd').hidden=false;$('winLine').innerHTML=G.map(g=>`<div class="g"><img class="gc" src="img/${g.id}.png" alt="${g.name}"></div>`).join('');confetti();sound('back')}
 let pst='ask';
 $('pNext').onclick=()=>{if(pst==='ask'){$('pc'+pi).classList.add('seen');sound('sparkle');$('pq').textContent=G[pi].name;pst='shown';$('pNext').textContent=pi<G.length-1?'الأدوات التالية ←':'🎉 احتفلوا بعودة الضيوف';return}
- pi++;if(pi>=G.length){winEnd();return}$('pc'+pi).classList.add('on');$('pq').textContent='هذه أدوات مَن؟';pst='ask';$('pNext').textContent='أظهر صاحب الأدوات';sound('pop')};
+ pi++;if(pi>=G.length){winEnd();return}$('pc'+pi).classList.add('on');$('pq').textContent='مَن يعمل بهذه الأدوات؟';pst='ask';$('pNext').textContent='أظهر صاحب المهنة';sound('pop')};
 $('rvAgain').onclick=()=>{$('rvWin').hidden=true;$('rvMain').hidden=false;rvScene()};
 $('rvReset').onclick=()=>{stop();opened.clear();sel=-1;usedG=[];$('rvWin').hidden=true;$('rvOpen').hidden=true;$('rvMain').hidden=false;rvScene()};
 
