@@ -385,7 +385,8 @@ function tts(t,f,cb){try{const s=window.speechSynthesis;if(!s)return;s.cancel();
 /* guest voices play through Web Audio: once the first click unlocks it, delayed or chained lines are never blocked */
 const BUF={};let VO=null;
 function vurl(g,kind){return `audio/${g.id}_${kind}.mp3`}
-function getBuf(u){if(!BUF[u])BUF[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>ac().decodeAudioData(ab,ok,no)));return BUF[u]}
+function b64buf(u){const b=atob(u.slice(u.indexOf(',')+1)),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer}
+function getBuf(u){if(!BUF[u])BUF[u]=(u.startsWith('data:')?Promise.resolve().then(()=>b64buf(u)):fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})).then(ab=>new Promise((ok,no)=>ac().decodeAudioData(ab,ok,no)));return BUF[u]}
 function stopVoice(){if(VO){VO.dead=true;try{VO.src&&VO.src.stop()}catch(e){}VO=null}}
 function say(g,kind,text,cb){stopVoice();const me={dead:false};VO=me;let fin=false;const end=()=>{if(!fin&&!me.dead){fin=true;cb&&cb()}};
  const fb=()=>{if(me.dead)return;tts(text,g.f,end);later(end,1200+text.length*90)};
