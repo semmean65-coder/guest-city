@@ -377,10 +377,20 @@ function set(st,flags){['p','f','s','c','t','n'].forEach(k=>st.classList.toggle(
 function flash(st){const f=st.querySelector('.flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 
 let T=[],AU=null;
-function stop(){T.forEach(clearTimeout);T=[];try{AU&&AU.pause()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function stop(){T.forEach(clearTimeout);T=[];stopVoice();try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 function later(fn,ms){T.push(setTimeout(fn,ms))}
 function tts(t,f,cb){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';const v=s.getVoices().filter(x=>x.lang&&x.lang.toLowerCase().startsWith('ar'));if(v.length)u.voice=v[0];u.rate=.85;u.pitch=f?1.35:.75;if(cb)u.onend=cb;s.speak(u)}catch(e){}}
-function say(g,kind,text,cb){try{AU&&AU.pause()}catch(e){}let done=false,fin=false;const end=()=>{if(!fin){fin=true;cb&&cb()}};const fb=()=>{if(!done){done=true;tts(text,g.f,end);later(end,1200+text.length*90)}};try{AU=new Audio(`audio/${g.id}_${kind}.mp3`);AU.onerror=fb;AU.onended=end;const p=AU.play();if(p&&p.catch)p.catch(fb)}catch(e){fb()}}
+/* guest voices play through Web Audio: once the first click unlocks it, delayed or chained lines are never blocked */
+const BUF={};let VO=null;
+function vurl(g,kind){return `audio/${g.id}_${kind}.mp3`}
+function getBuf(u){if(!BUF[u])BUF[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((ok,no)=>ac().decodeAudioData(ab,ok,no)));return BUF[u]}
+function stopVoice(){if(VO){VO.dead=true;try{VO.src&&VO.src.stop()}catch(e){}VO=null}}
+function say(g,kind,text,cb){stopVoice();const me={dead:false};VO=me;let fin=false;const end=()=>{if(!fin&&!me.dead){fin=true;cb&&cb()}};
+ const fb=()=>{if(me.dead)return;tts(text,g.f,end);later(end,1200+text.length*90)};
+ let c;try{c=ac()}catch(e){}if(!c){fb();return}
+ getBuf(vurl(g,kind)).then(buf=>{if(me.dead)return;const src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);src.onended=end;me.src=src;src.start()}).catch(fb)}
+function preloadVoices(){G.forEach(g=>['tool','back','msg'].forEach(k=>getBuf(vurl(g,k)).catch(()=>{})))}
+document.addEventListener('pointerdown',()=>{const c=ac();if(c&&!window._pv){window._pv=1;preloadVoices()}},{capture:true});
 
 let AC=null;
 function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}try{AC.resume()}catch(e){}return AC}
