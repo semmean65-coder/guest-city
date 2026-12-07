@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدينة الضيوف</title>
-<meta name="claude:search" content="لعبة صفية تفاعلية للصف الأول في فريج بحريني ليلي تبدأ بطرق على الباب: أربعة ضيوف يعرّفون بمهنهم ثم يختفون، وتنقّب المجموعات في صناديق ملونة عن أدواتهم بمؤقت جولات، ثم تُفتح الصناديق ليعود كل ضيف بأداته ومكان عمله.">
+<meta name="claude:search" content="لعبة صفية تفاعلية للصف الأول في فريج بحريني ليلي تبدأ بطرق على الباب: أربعة ضيوف من المهن البحرينية التقليدية يعرّفون بمهنهم ثم يختفون، وتنقّب المجموعات في صناديق ملونة عن أدواتهم بمؤقت جولات، ثم تُفتح الصناديق ليعود كل ضيف بأداته ومكان عمله.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -223,7 +223,7 @@ footer{color:var(--mute);font-size:14px}
     <div class="logo" aria-hidden="true">؟</div>
     <div>
       <h1>مدينة الضيوف</h1>
-      <p class="sub">لعبة «من أنا؟» لدرس الأب والأم يعملان، الصف الأول</p>
+      <p class="sub">مهن بحرينية تقليدية، درس الأب والأم يعملان، الصف الأول</p>
     </div>
   </div>
   <nav class="tabs" role="tablist" aria-label="فصول القصة">
@@ -263,7 +263,7 @@ footer{color:var(--mute);font-size:14px}
     <div id="vanish" class="stagebox" hidden>
       <div class="lineup" id="lineup"></div>
       <h2 id="vTitle">ضيوفنا الأربعة</h2>
-      <p id="vText" class="msgline">المعلمة، وموظفة المصرف، والطيّار، والخبّاز… لكن ما هذا الصوت؟</p>
+      <p id="vText" class="msgline">صانع الفخّار، وصانع السفن، وتاجر المجوهرات، والمزارع… لكن ما هذا الصوت؟</p>
       <button class="act magic" id="msg" hidden>🔊 رسالة الضيوف</button>
       <button class="act magic" id="toGame" hidden>⛏ إلى جولات التنقيب</button>
       <div class="flash" id="vflash"></div>
@@ -336,7 +336,7 @@ footer{color:var(--mute);font-size:14px}
       <div id="winEnd" hidden>
       <div class="lineup" id="winLine"></div>
       <h2>عاد جميع الضيوف!</h2>
-      <p>المعلمة، وموظفة المصرف، والطيّار، والخبّاز… كل مهنة مهمة، ونحترم كل من يعمل.</p>
+      <p>صانع الفخّار، وصانع السفن، وتاجر المجوهرات، والمزارع… مهن بحرينية أصيلة، وكل مهنة مهمة، ونحترم كل من يعمل.</p>
       <p>👍 ارفع إبهامك إذا عرفت المهن</p>
       <div class="ctrls"><button class="act" id="rvAgain">العودة إلى الصناديق</button></div>
       </div>
@@ -354,23 +354,23 @@ footer{color:var(--mute);font-size:14px}
   </section>
 </main>
 
-<footer class="band">الهدف: أن يسمّي التلميذ ثلاثةً على الأقل من أصحاب المهن الأربعة عند عرض أدواتهم، تسميةً صحيحة، خلال 5 دقائق (التذكّر). </footer>
+<footer class="band">الهدف: أن يسمّي التلميذ صاحبَي مهنتين على الأقل عند عرض أدواتهما، تسميةً صحيحة، خلال 5 دقائق (التذكّر). </footer>
 
 <script>
 {
 const DOOR='أَنَا هُنَا خَلْفَ الْبَابِ! هَذِهِ أَدَاتِي… وَهَذَا مَكَانُ عَمَلِي… تَذَكَّرُونِي لِأَعُودَ: مَنْ أَنَا؟';
 const G=[
- {id:'teacher',name:'المعلمة',f:1,col:'#e63946',snd:'bell',intro:'أَنَا الْمُعَلِّمَةُ، أَسْتَخْدِمُ الْكِتَابَ وَقَلَمَ السَّبُّورَةِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الْمُعَلِّمَةُ!'},
- {id:'bank',name:'موظفة المصرف',f:1,col:'#2a9d8f',snd:'coins',intro:'أَنَا مُوَظَّفَةُ الْمَصْرِفِ، أَسْتَخْدِمُ آلَةَ عَدِّ النُّقُودِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا مُوَظَّفَةُ الْمَصْرِفِ!'},
- {id:'pilot',name:'الطيّار',f:0,col:'#1e5eff',snd:'plane',intro:'أَنَا الطَّيَّارُ، أَسْتَخْدِمُ مِقْوَدَ الطَّائِرَةِ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الطَّيَّارُ!'},
- {id:'baker',name:'الخبّاز',f:0,col:'#f4a261',snd:'oven',intro:'أَنَا الْخَبَّازُ، أَسْتَخْدِمُ الْفُرْنَ وَالْمِرْقَاقَ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الْخَبَّازُ!'}
+ {id:'potter',name:'صانع الفخّار',f:0,col:'#c8743a',snd:'oven',intro:'أَنَا صَانِعُ الْفَخَّارِ، أَسْتَخْدِمُ دُولَابَ الْفَخَّارِ وَالطِّينَ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا صَانِعُ الْفَخَّارِ!'},
+ {id:'ship',name:'صانع السفن',f:0,col:'#2f6fe4',snd:'door',intro:'أَنَا صَانِعُ السُّفُنِ، أَسْتَخْدِمُ الْخَشَبَ وَالْمِطْرَقَةَ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا صَانِعُ السُّفُنِ!'},
+ {id:'jeweler',name:'تاجر المجوهرات',f:0,col:'#e0a21a',snd:'coins',intro:'أَنَا تَاجِرُ الْمُجَوْهَرَاتِ، أَسْتَخْدِمُ الْمِيزَانَ الصَّغِيرَ لِأَزِنَ اللُّؤْلُؤَ وَالذَّهَبَ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا تَاجِرُ الْمُجَوْهَرَاتِ!'},
+ {id:'farmer',name:'المزارع',f:0,col:'#2a9d55',snd:'bell',intro:'أَنَا الْمُزَارِعُ، أَسْتَخْدِمُ الْمِسْحَاةَ لِأَزْرَعَ النَّخِيلَ.',back:'لَقَدْ عُدْتُ! شُكْرًا يَا أَصْدِقَائِي، أَنَا الْمُزَارِعُ!'}
 ];
 const DOORS=[2,0,3,1];
 const $=id=>document.getElementById(id);
 const STARS=Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*23)%70}%;animation-delay:${(i%7)*.3}s"></i>`).join('');
 
 function stage(el,g){
- el.innerHTML=`<div class="st"><div class="stars">${STARS}</div><img class="bgimg" src="img/place_${g.id}.jpg" alt=""><div class="whowrap"><img class="who sil" src="img/${g.id}_sil.png" alt=""><img class="who col" src="img/${g.id}.png" alt=""></div><div class="toolb"><span class="ring"></span><img src="img/tool_${g.id}.png" alt=""></div><div class="nameb">${g.name}</div><div class="flash"></div></div>`;
+ el.innerHTML=`<div class="st"><div class="stars">${STARS}</div><div class="whowrap"><img class="who sil" src="img/${g.id}_sil.png" alt=""><img class="who col" src="img/${g.id}.png" alt=""></div><div class="toolb"><span class="ring"></span><img src="img/tool_${g.id}.png" alt=""></div><div class="nameb">${g.name}</div><div class="flash"></div></div>`;
  return el.firstChild;
 }
 function set(st,flags){['p','f','s','c','t','n'].forEach(k=>st.classList.toggle(k,flags.includes(k)))}
@@ -420,13 +420,13 @@ $('avatars').addEventListener('click',e=>{const b=e.target.closest('.avatar');if
 $('prev').onclick=()=>{if(mi>0){mi--;meet(true)}};
 $('next').onclick=()=>{if(mi<G.length-1){mi++;meet(true)}};
 $('hear').onclick=()=>say(G[mi],'tool',G[mi].intro);
-$('poof').onclick=()=>{stop();$('meet').hidden=true;$('vanish').hidden=false;$('toGame').hidden=true;$('vTitle').textContent='ضيوفنا الأربعة';$('vText').textContent='المعلمة، وموظفة المصرف، والطيّار، والخبّاز… لكن ما هذا الصوت؟';
+$('poof').onclick=()=>{stop();$('meet').hidden=true;$('vanish').hidden=false;$('toGame').hidden=true;$('vTitle').textContent='ضيوفنا الأربعة';$('vText').textContent='صانع الفخّار، وصانع السفن، وتاجر المجوهرات، والمزارع… لكن ما هذا الصوت؟';
  $('lineup').innerHTML=G.map((g,i)=>`<div class="g" id="g${i}"><img class="gc" src="img/${g.id}.png" alt="${g.name}"><img class="gs" src="img/${g.id}_sil.png" alt=""></div>`).join('');
  later(()=>{sound('poof');$('lineup').classList.add('shake')},1200);
  later(()=>{const f=$('vflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');G.forEach((g,i)=>$('g'+i).classList.add('dark'))},2000);
  G.forEach((g,i)=>later(()=>$('g'+i).classList.add('fly'),2900+i*260));
  later(()=>{$('lineup').classList.remove('shake');$('vTitle').textContent='لقد اختفى ضيوفنا!';$('vText').textContent='لكنهم تركوا لنا رسالة… هيا نستمع إليها!';$('msg').hidden=false},4400)};
-const MSG=['يَا أَصْدِقَاءَنَا! دَفَنَّا أَدَوَاتِنَا فِي الصَّنَادِيقِ.','اِبْحَثُوا عَنْهَا، وَأَخْرِجُوهَا بِهُدُوءٍ.','تَذَكَّرُوا مَنْ صَاحِبُ كُلِّ أَدَاةٍ.','وَإِذَا سَمَّيْتُمُونَا… نَعُودُ إِلَيْكُمْ!'];
+const MSG=['يَا أَصْدِقَاءَنَا! دَفَنَّا أَدَوَاتِنَا فِي الصَّنَادِيقِ.','اِبْحَثُوا عَنْهَا، وَأَخْرِجُوهَا بِهُدُوءٍ.','تَذَكَّرُوا مَنْ يَعْمَلُ بِكُلِّ أَدَاةٍ.','وَإِذَا سَمَّيْتُمُونَا… نَعُودُ إِلَيْكُمْ!'];
 $('msg').onclick=()=>{stop();$('msg').hidden=true;$('toGame').hidden=true;$('vTitle').textContent='رسالة الضيوف';
  $('lineup').innerHTML=G.map((g,i)=>`<div class="g ghost" id="g${i}"><img class="gc" src="img/${g.id}.png" alt=""><img class="gs" src="img/${g.id}_sil.png" alt="${g.name}"></div>`).join('');
  sound('pop');const step=i=>{G.forEach((g,j)=>$('g'+j).classList.toggle('talk',j===i));if(i>=MSG.length){$('vTitle').textContent='صناديق التنقيب!';$('vText').textContent='هيا نبحث في الصناديق ونتذكّر أصحاب الأدوات.';$('toGame').hidden=false;$('msg').hidden=false;$('msg').textContent='🔊 أعد الرسالة';return}
@@ -435,7 +435,7 @@ $('msg').onclick=()=>{stop();$('msg').hidden=true;$('toGame').hidden=true;$('vTi
 $('toGame').onclick=()=>go('dig');
 
 const AR=['١','٢','٣','٤','٥','٦','٧','٨'];const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-/* box colours: red=teacher, blue=bank, green=pilot, yellow=baker */
+/* box colours: red=potter, blue=ship, green=jeweler, yellow=farmer */
 const BX=[{name:'الأحمر',c:'#e63946',d:'#97202a',g:0},{name:'الأزرق',c:'#2f6fe4',d:'#1b3f8f',g:1},{name:'الأخضر',c:'#2a9d55',d:'#176336',g:2},{name:'الأصفر',c:'#f6c431',d:'#b0800c',g:3}];
 function chest(b){return `<svg class="chest" viewBox="0 0 200 175" aria-hidden="true"><ellipse cx="100" cy="168" rx="86" ry="7" fill="rgba(0,0,0,.35)"/>
 <g class="inside"><rect x="18" y="62" width="164" height="24" rx="6" fill="#2b1405"/><g stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 76q8-10 16 0t16 0" stroke="#ffd166"/><path d="M70 72q8-10 16 0t16 0" stroke="#ef476f"/><path d="M112 76q8-10 16 0t16 0" stroke="#06d6a0"/><path d="M150 72q6-8 12 0t12 0" stroke="#4cc9f0"/></g></g>
@@ -529,7 +529,7 @@ function go(m){stop();document.querySelectorAll('.tabs button').forEach(x=>x.set
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)go(b.dataset.m)});
 
 ['fereej.jpg'].forEach(f=>{const im=new Image();im.src='img/'+f});
-G.forEach(g=>['place_'+g.id+'.jpg',g.id+'.png',g.id+'_sil.png','tool_'+g.id+'.png'].forEach(f=>{const im=new Image();im.src='img/'+f}));
+G.forEach(g=>[g.id+'.png',g.id+'_sil.png','tool_'+g.id+'.png'].forEach(f=>{const im=new Image();im.src='img/'+f}));
 meet(false);welcome();
 try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
 }
