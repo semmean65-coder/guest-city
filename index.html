@@ -183,6 +183,58 @@ button.magic{background:linear-gradient(135deg,#5b2fb8,#2a1f6e);border-color:#a9
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
 @keyframes cd{0%{opacity:0;transform:scale(1.8)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+
+/* ===== meet: big frame + workplace + probing questions ===== */
+#meet.stagebox{width:min(100%,1300px,calc((100svh - 250px)*1.7778))}
+.st.p .bgimg{opacity:1;filter:brightness(.78) saturate(1.05)}
+.st .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,40,.55),rgba(10,12,40,0) 45%),linear-gradient(0deg,rgba(10,12,40,.5),rgba(10,12,40,0) 35%);opacity:0;transition:opacity 1s}
+.st.p .shade{opacity:1}
+.qcap{display:flex;align-items:center;justify-content:center;gap:14px;font:400 clamp(26px,3.4vw,44px)/1.3 Lalezar,sans-serif;color:var(--sun);min-height:76px}
+.qcap .qn{flex:none;font:400 clamp(16px,1.7vw,22px)/1 Lalezar,sans-serif;color:#3a1a05;background:linear-gradient(var(--amber1),var(--amber2));border-radius:999px;padding:8px 14px 4px}
+.qcap.say{font:800 clamp(20px,2.4vw,28px)/1.4 Tajawal,sans-serif;color:#fff3d6}
+.qdots{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.qdots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18)}
+.qdots i.on{background:var(--gold)}
+/* ===== journey map ===== */
+.jmodal{position:fixed;inset:0;z-index:50;background:rgba(6,8,26,.88);display:grid;place-items:center;padding:12px}
+.jmodal[hidden]{display:none}
+.jwrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.jmap{position:relative;width:min(96vw,calc((100svh - 110px)*1.7757));aspect-ratio:1671/941;border-radius:22px;overflow:hidden;background:url(img/map.jpg) center/100% 100%;box-shadow:0 20px 60px rgba(0,0,0,.6);container-type:inline-size}
+.jst{position:absolute;border-radius:2.2cqw;transition:box-shadow .4s}
+.jst .lock{position:absolute;inset:0;border-radius:inherit;display:grid;place-items:center;background:rgba(48,30,12,.6);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border:.3cqw dashed rgba(255,225,160,.65);transition:opacity .9s,transform .9s}
+.jst .lock b{font:400 6cqw/1 Lalezar,sans-serif;color:#ffe3a0;text-shadow:0 0 1.5cqw rgba(0,0,0,.6)}
+.jst .lock svg{width:4.6cqw;margin-bottom:.4cqw}
+.jst .lock div{display:flex;flex-direction:column;align-items:center}
+.jst.open .lock{opacity:0;transform:scale(1.25);pointer-events:none}
+.jst.cur{box-shadow:0 0 0 .5cqw #ffd27a,0 0 4cqw 1.2cqw rgba(255,200,90,.85);animation:jpulse 1.6s ease-in-out infinite}
+@keyframes jpulse{50%{box-shadow:0 0 0 .5cqw #fff3d0,0 0 6cqw 2cqw rgba(255,200,90,.95)}}
+.jmapbtn{font:700 15px Tajawal,sans-serif;min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;margin-inline-start:6px}
+/* ===== reveal: big lantern picker panel ===== */
+.pk{position:absolute;inset:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;background:radial-gradient(ellipse at 25% 45%,rgba(255,190,80,.22),rgba(10,10,35,.86) 60%),rgba(10,10,35,.55)}
+.pkR,.pkL{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;padding:2cqw}
+.pkR .pkt{width:24cqw;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffd84d 42%,#ffc800 60%,rgba(255,200,0,0) 71%)}
+.pkR .pkt img{width:76%;height:76%;object-fit:contain}
+.pkR .q{font:400 3.4cqw/1.2 Lalezar,sans-serif;color:var(--sun);text-align:center}
+.pkbtn{font:400 3.2cqw/1 Lalezar,sans-serif;color:#3a1a05;background:linear-gradient(var(--amber1),var(--amber2));border:.4cqw solid #fff3d0;border-radius:999px;padding:1.4cqw 3.6cqw .9cqw;cursor:pointer;box-shadow:0 0 3cqw rgba(255,200,90,.7);animation:pkb 1.4s ease-in-out infinite}
+.pkbtn.cards{background:linear-gradient(90deg,#3fb54c 0 50%,#e04545 50% 100%);color:#fff;text-shadow:0 .2cqw .4cqw rgba(0,0,0,.4)}
+.pkbtn.open{background:linear-gradient(#b58cff,#7b4fe0);color:#fff}
+.pkbtn:disabled{opacity:.45;animation:none;cursor:default}
+@keyframes pkb{50%{transform:scale(1.05)}}
+.pkhint{display:flex;gap:1.2cqw;align-items:center;font:700 1.6cqw Tajawal,sans-serif;color:#ffe9b8}
+.pkhint i{width:3.2cqw;height:4cqw;border-radius:.6cqw;border:.25cqw solid #fff;display:grid;place-items:center;font:900 2.2cqw/1 system-ui,sans-serif;font-style:normal;color:#fff}
+.pkhint .g{background:#3fb54c}.pkhint .r{background:#e04545}
+.pkL .lanbig{height:30cqw;transform-origin:50% 2%;animation:swing 2.6s ease-in-out infinite;filter:drop-shadow(0 0 3cqw rgba(255,190,70,.9))}
+.pk.spin .lanbig{animation:spinL .5s linear infinite}
+@keyframes spinL{0%{transform:rotate(-14deg) scaleX(1)}25%{transform:rotate(0) scaleX(.55)}50%{transform:rotate(14deg) scaleX(1)}75%{transform:rotate(0) scaleX(.55)}100%{transform:rotate(-14deg) scaleX(1)}}
+.pkL .plq{font:400 3.6cqw/1 Lalezar,sans-serif;color:#ffe9b8;background:rgba(20,16,50,.85);border:.35cqw solid rgba(255,220,150,.55);border-radius:999px;padding:1.2cqw 3.4cqw .7cqw;min-width:24cqw;text-align:center;transition:all .25s}
+.pkL .plq.win{background:linear-gradient(#ffd27a,#f0a63a);color:#3a1a05;border-color:#fff3d0;transform:scale(1.18);box-shadow:0 0 5cqw 1.5cqw rgba(255,200,90,.85)}
+.rv .cd{z-index:9}
+.pk .cu{z-index:8;position:static;height:24cqw;gap:5cqw;overflow:hidden;order:2}
+.pk.cardsOn .lanbig{display:none}
+.pk.cardsOn .plq{order:1}
+.pk .cu .card{width:12cqw}
+.pk .cu .pad i{font-size:6.5cqw}.pk .cu .pad span{font-size:2.2cqw}
+
 /* lantern group picker */
 .lp{position:absolute;left:0;right:0;top:3%;height:30%;z-index:5;pointer-events:none}
 .lp .gb{position:absolute;top:58%;transform:translateX(-50%);width:9cqw;height:9cqw;border-radius:50%;display:grid;place-items:center;text-align:center;background:rgba(20,16,50,.78);border:.35cqw solid rgba(255,220,150,.45);color:#ffe9b8;font:400 2cqw/1 Lalezar,sans-serif;transition:all .25s}
@@ -242,6 +294,7 @@ footer{color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
+<div id="journey" class="jmodal" hidden><div class="jwrap"><div class="jmap" role="img" aria-label="خريطة رحلة النشاط"><div class="jst" id="js1" style="left:14%;top:17%;width:22%;height:44%"><div class="lock"><div><svg viewBox="0 0 24 28"><rect x="3" y="12" width="18" height="14" rx="3" fill="#ffd27a"/><path d="M7 12V8a5 5 0 0 1 10 0v4" stroke="#ffd27a" stroke-width="3" fill="none"/><circle cx="12" cy="19" r="2.2" fill="#6b3f12"/></svg><b>؟</b></div></div></div><div class="jst" id="js2" style="left:37%;top:17%;width:27%;height:34%"><div class="lock"><div><svg viewBox="0 0 24 28"><rect x="3" y="12" width="18" height="14" rx="3" fill="#ffd27a"/><path d="M7 12V8a5 5 0 0 1 10 0v4" stroke="#ffd27a" stroke-width="3" fill="none"/><circle cx="12" cy="19" r="2.2" fill="#6b3f12"/></svg><b>؟</b></div></div></div><div class="jst" id="js3" style="left:68.5%;top:27%;width:21%;height:31%"><div class="lock"><div><svg viewBox="0 0 24 28"><rect x="3" y="12" width="18" height="14" rx="3" fill="#ffd27a"/><path d="M7 12V8a5 5 0 0 1 10 0v4" stroke="#ffd27a" stroke-width="3" fill="none"/><circle cx="12" cy="19" r="2.2" fill="#6b3f12"/></svg><b>؟</b></div></div></div><div class="jst" id="js4" style="left:24%;top:56%;width:20%;height:38%"><div class="lock"><div><svg viewBox="0 0 24 28"><rect x="3" y="12" width="18" height="14" rx="3" fill="#ffd27a"/><path d="M7 12V8a5 5 0 0 1 10 0v4" stroke="#ffd27a" stroke-width="3" fill="none"/><circle cx="12" cy="19" r="2.2" fill="#6b3f12"/></svg><b>؟</b></div></div></div><div class="jst" id="js5" style="left:55%;top:60%;width:33%;height:37%"><div class="lock"><div><svg viewBox="0 0 24 28"><rect x="3" y="12" width="18" height="14" rx="3" fill="#ffd27a"/><path d="M7 12V8a5 5 0 0 1 10 0v4" stroke="#ffd27a" stroke-width="3" fill="none"/><circle cx="12" cy="19" r="2.2" fill="#6b3f12"/></svg><b>؟</b></div></div></div></div><div class="ctrls" style="margin:0"><button class="act magic" id="jGo">متابعة الرحلة ←</button></div></div></div>
 <header class="band top">
   <div class="brand">
     <div class="logo" aria-hidden="true">؟</div>
@@ -254,6 +307,7 @@ footer{color:var(--mute);font-size:14px}
     <button role="tab" data-m="learn" aria-selected="true">١. التعارف</button>
     <button role="tab" data-m="dig" aria-selected="false">٢. جولات التنقيب</button>
     <button role="tab" data-m="reveal" aria-selected="false">٣. ماذا وجدنا؟</button>
+    <button class="jmapbtn" id="mapBtn" type="button">🗺 الخريطة</button>
   </nav>
 </header>
 
@@ -275,11 +329,13 @@ footer{color:var(--mute);font-size:14px}
     </div>
     <div id="meet" class="stagebox" hidden>
       <div id="meetStage"></div>
-      <div class="cap" id="meetCap" aria-live="polite"></div>
+      <div class="cap qcap" id="meetCap" aria-live="polite"></div>
+      <div class="qdots" id="qdots"></div>
       <div class="avatars" id="avatars"></div>
       <div class="ctrls">
         <button class="act" id="prev">السابق</button>
-        <button class="act primary" id="hear">🔊 استمع للضيف</button>
+        <button class="act primary" id="ask">السؤال التالي ←</button>
+        <button class="act magic" id="hear">✨ أظهر الضيف</button>
         <button class="act" id="next">الضيف التالي</button>
         <button class="act magic" id="poof" hidden>✨ ماذا يحدث؟</button>
       </div>
@@ -298,7 +354,7 @@ footer{color:var(--mute);font-size:14px}
       <ul>
         <li><b>التهيئة:</b> «يا أبطال، أنا اليوم مضيف فريج الضيوف… اسمعوا!» ثم اضغط «من يطرق الباب؟» واسأل: «من تتوقعون يطرق بابنا؟».</li>
         <li>اضغط «افتح الباب» فتظهر أربعة ظلال: «وصل إلى فريجنا أربعة ضيوف، وكل ضيف يعمل عملًا مهمًا. انتبهوا جيدًا… هؤلاء الضيوف يحبّون الألغاز!» ثم «هيا نتعرّف عليهم».</li>
-        <li>بعد كل ضيف: أشِر إلى الدائرة الصفراء واسأل «ما هذه الأداة؟»، ثم إلى الإطار الأزرق واسأل «أين يعمل؟».</li>
+        <li>لكل ضيف أسئلة سابرة تظهر على الشاشة بالترتيب («السؤال التالي»)، وبعد السؤال الأخير يظهر اسمه ويعرّف نفسه بصوته. لتوفير الوقت اضغط «أظهر الضيف» مباشرة.</li>
         <li>اطلب من الصف ترديد اسم المهنة بعد الضيف.</li>
         <li>بعد الاختفاء قل بدهشة: «لقد اختفى ضيوفنا! لكنهم تركوا لنا رسالة…»، ثم شغّل رسالة الضيوف ووزّع الصناديق.</li>
       </ul>
@@ -363,7 +419,7 @@ footer{color:var(--mute);font-size:14px}
       <h2>عاد جميع الضيوف!</h2>
       <p>صانع الفخّار، وصانع السفن، وتاجر المجوهرات، والمزارع… مهن بحرينية أصيلة، وكل مهنة مهمة، ونحترم كل من يعمل.</p>
       <p>👍 ارفع إبهامك إذا عرفت المهن</p>
-      <div class="ctrls"><button class="act" id="rvAgain">العودة إلى الصناديق</button></div>
+      <div class="ctrls"><button class="act magic" id="mapEnd">🗺 اكتملت الرحلة!</button><button class="act" id="rvAgain">العودة إلى الصناديق</button></div>
       </div>
     </div>
     <details class="guide">
@@ -371,8 +427,8 @@ footer{color:var(--mute);font-size:14px}
       <div class="durs"><label>عدد المجموعات <input type="number" id="nGroups" min="2" max="8" value="4"></label></div>
       <ul>
         <li>اضغط صندوقًا فتظهر أدواته، واسأل: «مَن يعمل بهذه الأدوات؟».</li>
-        <li>«اختر مجموعة»: يختار الفانوس مجموعة دون تكرار، فيقف تلميذ منها ويسمّي صاحب المهنة.</li>
-        <li>«١، ٢، ٣… ارفعوا البطاقات!»: تقيّم المجموعات الأخرى الإجابة بالبطاقة الخضراء (أتفق) أو الحمراء (لا أتفق).</li>
+        <li>بعد اختيار الصندوق تظهر الأدوات يمينًا والفانوس الكبير يسارًا. «اضغط هنا»: يدور الفانوس ويختار مجموعة دون تكرار، فيقف تلميذ منها ويسمّي صاحب المهنة.</li>
+        <li>«هيا بطاقاتنا!»: عدّ ١، ٢، ٣… ارفعوا! فتقيّم المجموعات الأخرى الإجابة بالبطاقة الخضراء (أتفق) أو الحمراء (لا أتفق)، وسجّل في قائمة الشطب.</li>
         <li>«افتح الصندوق»: ينفتح ويعود الضيف ويقول «لقد عدت!»، ثم قدّم تغذية راجعة على الإجابة.</li>
       </ul>
     </details>
@@ -395,7 +451,7 @@ const $=id=>document.getElementById(id);
 const STARS=Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;top:${(i*23)%70}%;animation-delay:${(i%7)*.3}s"></i>`).join('');
 
 function stage(el,g){
- el.innerHTML=`<div class="st"><div class="stars">${STARS}</div><div class="whowrap"><img class="who sil" src="img/${g.id}_sil.png" alt=""><img class="who col" src="img/${g.id}.png" alt=""></div><div class="toolb"><span class="ring"></span><img src="img/tool_${g.id}.png" alt=""></div><div class="nameb">${g.name}</div><div class="flash"></div></div>`;
+ el.innerHTML=`<div class="st"><img class="bgimg" src="img/place_${g.id}.jpg" alt=""><div class="shade"></div><div class="stars">${STARS}</div><div class="whowrap"><img class="who sil" src="img/${g.id}_sil.png" alt=""><img class="who col" src="img/${g.id}.png" alt=""></div><div class="toolb"><span class="ring"></span><img src="img/tool_${g.id}.png" alt=""></div><div class="nameb">${g.name}</div><div class="flash"></div></div>`;
  return el.firstChild;
 }
 function set(st,flags){['p','f','s','c','t','n'].forEach(k=>st.classList.toggle(k,flags.includes(k)))}
@@ -453,15 +509,22 @@ $('wGo').onclick=()=>{$('welcome').hidden=true;$('meet').hidden=false;mi=0;meet(
 /* chapter 1: meet the guests */
 let mi=0,mst=null;
 $('avatars').innerHTML=G.map((g,i)=>`<button class="avatar" data-i="${i}" aria-label="${g.name}"><img src="img/${g.id}.png" alt=""></button>`).join('');
-function meet(play){stop();const g=G[mi];mst=stage($('meetStage'),g);set(mst,['c']);
- later(()=>set(mst,['c','t']),350);later(()=>set(mst,['c','t','n']),1100);
- $('meetCap').textContent=g.intro;document.querySelectorAll('.avatar').forEach((a,i)=>a.classList.toggle('on',i===mi));
- $('prev').disabled=mi===0;const last=mi===G.length-1;$('next').hidden=last;$('poof').hidden=!last;
- if(play)later(()=>say(g,'tool',g.intro),500)}
+const QS=['انظروا إلى الصورة… ماذا يحمل الضيف؟','ماذا يصنع بهذه الأداة؟','كيف عرفتم ذلك؟','إذن… مَن يعمل بهذه الأدوات؟'];
+let qi=0,shown=false;
+function qShow(){const c=$('meetCap');c.classList.remove('say');c.innerHTML=`<span class="qn">سؤال ${AR[qi]} من ${AR[QS.length-1]}</span><span>${QS[qi]}</span>`;
+ $('qdots').innerHTML=QS.map((_,i)=>`<i class="${i<=qi?'on':''}"></i>`).join('');$('ask').disabled=false}
+function meet(play){stop();const g=G[mi];mst=stage($('meetStage'),g);set(mst,['p','c']);shown=false;qi=0;
+ later(()=>set(mst,['p','c','t']),450);
+ $('hear').textContent='✨ أظهر الضيف';qShow();document.querySelectorAll('.avatar').forEach((a,i)=>a.classList.toggle('on',i===mi));
+ $('prev').disabled=mi===0;const last=mi===G.length-1;$('next').hidden=last;$('poof').hidden=!last}
+function showGuest(){const g=G[mi];stop();shown=true;flash(mst);sound('sparkle');set(mst,['p','c','t','n']);
+ const c=$('meetCap');c.classList.add('say');c.textContent=g.intro;$('qdots').innerHTML='';$('ask').disabled=true;$('hear').textContent='🔊 استمع للضيف';
+ later(()=>say(g,'tool',g.intro),600)}
+$('ask').onclick=()=>{if(shown)return;if(qi<QS.length-1){qi++;sound('pop');qShow()}else showGuest()};
 $('avatars').addEventListener('click',e=>{const b=e.target.closest('.avatar');if(b){mi=+b.dataset.i;meet(true)}});
 $('prev').onclick=()=>{if(mi>0){mi--;meet(true)}};
 $('next').onclick=()=>{if(mi<G.length-1){mi++;meet(true)}};
-$('hear').onclick=()=>say(G[mi],'tool',G[mi].intro);
+$('hear').onclick=()=>{if(!shown)showGuest();else say(G[mi],'tool',G[mi].intro)};
 $('poof').onclick=()=>{stop();$('meet').hidden=true;$('vanish').hidden=false;$('toGame').hidden=true;$('vTitle').textContent='ضيوفنا الأربعة';$('vText').textContent='صانع الفخّار، وصانع السفن، وتاجر المجوهرات، والمزارع… لكن ما هذا الصوت؟';
  $('lineup').innerHTML=G.map((g,i)=>`<div class="g" id="g${i}"><img class="gc" src="img/${g.id}.png" alt="${g.name}"><img class="gs" src="img/${g.id}_sil.png" alt=""></div>`).join('');
  later(()=>{sound('poof');$('lineup').classList.add('shake')},1200);
@@ -474,7 +537,19 @@ $('msg').onclick=()=>{stop();$('msg').hidden=true;$('toGame').hidden=true;$('vTi
  sound('pop');const step=i=>{G.forEach((g,j)=>$('g'+j).classList.toggle('talk',j===i));if(i>=MSG.length){$('vTitle').textContent='صناديق التنقيب!';$('vText').textContent='هيا نبحث في الصناديق ونتذكّر أصحاب الأدوات.';$('toGame').hidden=false;$('msg').hidden=false;$('msg').textContent='🔊 أعد الرسالة';return}
   $('vText').textContent=MSG[i];say(G[i],'msg',MSG[i],()=>later(()=>step(i+1),350))};
  later(()=>step(0),500)};
-$('toGame').onclick=()=>go('dig');
+
+/* journey map */
+let JP=0,jThen=null;
+function showMap(k,then){const from=JP;JP=Math.max(JP,k);jThen=then||null;$('journey').hidden=false;
+ for(let i=1;i<=5;i++){const e=$('js'+i);e.classList.toggle('open',i<=from);e.classList.remove('cur')}
+ if(!from&&JP)$('js1').classList.add('open');
+ let d=500;for(let i=Math.max(from+1,from?from+1:2);i<=JP;i++){const ii=i;later2(()=>{$('js'+ii).classList.add('open');sound('sparkle')},d);d+=900}
+ later2(()=>{const c=$('js'+JP);if(c)c.classList.add('cur')},d-300)}
+function later2(f,ms){setTimeout(f,ms)}
+$('jGo').onclick=()=>{$('journey').hidden=true;const f=jThen;jThen=null;if(f)f()};
+$('mapBtn').onclick=()=>showMap(JP||1);
+$('mapEnd').onclick=()=>showMap(5);
+$('toGame').onclick=()=>showMap(3,()=>go('dig'));
 
 const AR=['١','٢','٣','٤','٥','٦','٧','٨'];const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 /* box colours: red=potter, blue=ship, green=jeweler, yellow=farmer */
@@ -490,7 +565,7 @@ function chest(b){return `<svg class="chest" viewBox="0 0 200 175" aria-hidden="
 const PH=[{name:'نقّبوا!',sub:'احفروا بهدوء، وأخرجوا الأدوات، وشاهدوها جيدًا',c:'#ffc94d'},{name:'سمّوا والصقوا!',sub:'يسمّي كل واحد صاحب الأدوات بصوته، ثم نلصق وجه الضيف في مربع لون الصندوق',c:'#7ee0a1'},{name:'أرجعوا ومرّروا!',sub:'ادفنوا الأدوات في الصندوق، ومرّروه إلى المجموعة التالية',c:'#7fb2ff'}];
 const SL=[[73,24],[73,76],[27,76],[27,24]];
 const D={round:0,phase:-1,dur:0,el:0,t0:0,paused:true,raf:0,dig:0,last:-1,off:0};
-const RD=[[15,10,6],[12,8,5],[10,7,5],[8,7,5]];
+const RD=[[10,7,4],[9,6,4],[8,5,3],[7,5,3]];
 $('rtb').innerHTML=RD.map((r,i)=>`<tr><td>${AR[i]}</td>${r.map((v,p)=>`<td><input type="number" id="d${i}${p}" min="3" max="120" value="${v}" aria-label="الجولة ${i+1}، الخطوة ${p+1}"></td>`).join('')}<td id="dt${i}"></td></tr>`).join('');
 function durs(r){r=Math.min(3,r||0);return [0,1,2].map(p=>Math.max(3,+$('d'+r+p).value||RD[r][p]))}
 function rtSum(){RD.forEach((_,i)=>{const t=durs(i).reduce((a,b)=>a+b,0);$('dt'+i).textContent=toAr(t)+' ث'})}
@@ -525,7 +600,7 @@ $('dStart').onclick=()=>{if(D.round>=4)return;D.phase=0;startPhase()};
 $('dPause').onclick=()=>{if(D.phase<0)return;if(D.paused){D.paused=false;D.t0=performance.now();$('dPause').textContent='⏸ إيقاف مؤقت';digSnd(D.phase===0);D.raf=requestAnimationFrame(tick)}else digHalt()};
 $('dSkip').onclick=()=>{if(D.phase>=0){D.paused=false;nextPhase()}};
 $('dReset').onclick=digReset;
-$('toReveal').onclick=()=>go('reveal');
+$('toReveal').onclick=()=>showMap(4,()=>go('reveal'));
 $('rtb').addEventListener('change',()=>{rtSum();if(D.phase<0&&D.round<4)$('rnum').textContent=toAr(durs(D.round)[0])});rtSum();
 
 /* chapter 3: what did we find? */
@@ -537,14 +612,29 @@ function rvScene(){let s=`<div class="fereej rv${sel>=0?' pick':''}" id="rvScene
 function rvBar(){const b=BX[sel];let h;
  if(sel<0)h=`<div class="rvq">${opened.size<4?'اختر صندوقًا… ماذا وجدنا؟':'فُتحت كل الصناديق!'}</div>${opened.size===4?'<div class="ctrls"><button class="act magic" id="rvFinal">🎉 احتفلوا بعودة الضيوف</button></div>':''}`;
  else h=`<div class="rvq" id="rvq"><span class="sw" style="background:${b.c}"></span>الصندوق ${b.name}… مَن يعمل بهذه الأدوات؟</div>
- <div class="ctrls"><button class="act" id="rv3">🏮 اختر مجموعة</button><button class="act" id="rv1">١، ٢، ٣… ارفعوا البطاقات!</button><button class="act magic" id="rv4">✨ افتح الصندوق</button><button class="act" id="rv0">إلغاء</button></div>`;
+ <div class="ctrls"><button class="act" id="rv0">إلغاء واختيار صندوق آخر</button></div>`;
  $('rvBar').innerHTML=h}
-function rvSelect(i){if(opened.has(i))return;stop();sel=i;sound('pop');rvScene()}
-function cardsUp(){const sc=$('rvScene');const o=sc.querySelector('.cu');if(o)o.remove();const cu=document.createElement('div');cu.className='cu';
+function rvSelect(i){if(opened.has(i))return;stop();sel=i;sound('pop');rvScene();later(pkOpen,650)}
+let pkState='spin';
+function pkOpen(){if(sel<0)return;const b=BX[sel],g=G[b.g];const sc=$('rvScene');clearOv();const o=sc.querySelector('.pk');if(o)o.remove();
+ const pk=document.createElement('div');pk.className='pk';pkState='spin';
+ pk.innerHTML=`<div class="pkR"><div class="pkt"><img src="img/tool_${g.id}.png" alt="أدوات الصندوق ${b.name}"></div><div class="q">مَن يعمل بهذه الأدوات؟</div><button class="pkbtn" id="pkBtn">🏮 اضغط هنا</button><div class="pkhint"><i class="g">✓</i>أتفق <i class="r">✗</i>لا أتفق</div></div><div class="pkL"><img class="lanbig" src="img/lantern.png" alt="الفانوس"><div class="plq" id="plq">مَن سيجيب؟</div></div>`;
+ sc.appendChild(pk);$('pkBtn').onclick=pkStep}
+function pkStep(){const btn=$('pkBtn');if(!btn)return;
+ if(pkState==='spin'){btn.disabled=true;pkSpin(()=>{pkState='cards';btn.disabled=false;btn.className='pkbtn cards';btn.textContent='هيا بطاقاتنا!'})}
+ else if(pkState==='cards'){btn.disabled=true;countdown(()=>{pkState='open';btn.disabled=false;btn.className='pkbtn open';btn.textContent='✨ افتح الصندوق'})}
+ else if(pkState==='open'){const pk=document.querySelector('#rvScene .pk');if(pk)pk.remove();rvOpenBox()}}
+function pkSpin(done){const n=Math.min(8,Math.max(2,+$('nGroups').value||4));let left=[...Array(n).keys()].filter(x=>!usedG.includes(x));if(!left.length){usedG=[];left=[...Array(n).keys()]}
+ const fin=left[Math.floor(Math.random()*left.length)];usedG.push(fin);const pk=document.querySelector('#rvScene .pk');const pl=$('plq');const c=ac();pk.classList.add('spin');pl.classList.remove('win');
+ const p=[...left].sort((a,b)=>a-b);let seq=[];for(let k=0;k<4;k++)seq=seq.concat(p);seq=seq.concat(p.slice(0,p.indexOf(fin)+1));let t=0;
+ const hop=()=>{const v=seq[t];pl.textContent='المجموعة '+AR[v];const last=t===seq.length-1;c&&beep(c,last?1200:520+(t%6)*50,c.currentTime,.09,'square',.06);
+  if(last){later(()=>{pk.classList.remove('spin');pl.classList.add('win');sound('sparkle');const q=$('rvq');if(q)q.innerHTML=`مَن يعمل بهذه الأدوات؟ <span class="grp">المجموعة ${AR[fin]}</span>`;done&&done()},300);return}
+  t++;later(hop,90+Math.pow(t/seq.length,3)*520)};hop()}
+function cardsUp(){const pk=document.querySelector('#rvScene .pk');if(pk)pk.classList.add('cardsOn');const sc=document.querySelector('#rvScene .pkL')||$('rvScene');const o=sc.querySelector('.cu');if(o)o.remove();const cu=document.createElement('div');cu.className='cu';
  cu.innerHTML='<div class="card g"><div class="pad"><i>✓</i><span>أتفق</span></div><div class="stick"></div></div><div class="card r"><div class="pad"><i>✗</i><span>لا أتفق</span></div><div class="stick"></div></div>';sc.appendChild(cu);sound('pop')}
-function countdown(){const cd=$('cd');const c=ac();let k=0;const w=['١','٢','٣','ارفعوا!'];const o=document.querySelector('#rvScene .cu');if(o)o.remove();const run=()=>{if(k>=w.length){cardsUp();return}cd.textContent=w[k];cd.style.fontSize=k===3?'9cqw':'';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');c&&beep(c,k===3?1320:660,c.currentTime,.25,'triangle',.35);k++;later(run,850)};run()}
+function countdown(done){const cd=$('cd');const c=ac();let k=0;const w=['١','٢','٣','ارفعوا!'];const o=document.querySelector('#rvScene .cu');if(o)o.remove();const run=()=>{if(k>=w.length){cardsUp();done&&done();return}cd.textContent=w[k];cd.style.fontSize=k===3?'9cqw':'';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');c&&beep(c,k===3?1320:660,c.currentTime,.25,'triangle',.35);k++;later(run,850)};run()}
 const LAN='<svg viewBox="0 0 60 110"><line x1="30" y1="0" x2="30" y2="14" stroke="#c9a24a" stroke-width="3"/><circle cx="30" cy="17" r="5" fill="none" stroke="#e8c26a" stroke-width="3"/><path d="M16 24h28l-4 8H20z" fill="#b8862e"/><path d="M18 32h24c4 10 6 24 4 40H14c-2-16 0-30 4-40z" fill="#ffd77a" stroke="#b8862e" stroke-width="3"/><path d="M30 34v36M22 36c-2 10-2 22 0 34M38 36c2 10 2 22 0 34" stroke="#b8862e" stroke-width="2" fill="none"/><ellipse cx="30" cy="54" rx="7" ry="11" fill="#fff6c8"/><path d="M12 72h36l-4 8H16z" fill="#b8862e"/><path d="M26 80h8v10h-8z" fill="#b8862e"/></svg>';
-function clearOv(){['lp','cu'].forEach(k=>{const e=document.querySelector('#rvScene .'+k);if(e)e.remove()})}
+function clearOv(){['lp','cu'].forEach(k=>{document.querySelectorAll('#rvScene .'+k).forEach(e=>e.remove())})}
 function pickGroup(){const n=Math.min(8,Math.max(2,+$('nGroups').value||4));let left=[...Array(n).keys()].filter(x=>!usedG.includes(x));if(!left.length){usedG=[];left=[...Array(n).keys()]}
  const fin=left[Math.floor(Math.random()*left.length)];const before=[...usedG];usedG.push(fin);const q=$('rvq');const c=ac();clearOv();
  const sc=$('rvScene');const X=i=>((i+.5)*100/n*.7+15);
@@ -586,7 +676,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 
 ['fereej.jpg'].forEach(f=>{const im=new Image();im.src='img/'+f});
 G.forEach(g=>[g.id+'.png',g.id+'_sil.png','tool_'+g.id+'.png'].forEach(f=>{const im=new Image();im.src='img/'+f}));
-meet(false);welcome();
+meet(false);welcome();showMap(1);
 try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
 }
 </script>
