@@ -45,10 +45,10 @@ h1{font:400 clamp(32px,4.4vw,50px)/1.05 Lalezar,Tajawal,sans-serif;margin:0;colo
 .whowrap{position:absolute;bottom:2%;right:14%;height:90%;aspect-ratio:216/569}
 .who{position:absolute;bottom:0;left:50%;height:100%;width:auto;transform:translate(-50%,10px);opacity:0;transition:opacity .8s,transform .8s}
 .st.s .who.sil,.st.c .who.col{opacity:1;transform:translate(-50%,0)}
-.toolb{position:absolute;left:5%;top:8%;width:31%;aspect-ratio:1;display:grid;place-items:center;transform:scale(0) rotate(-25deg);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.toolb{position:absolute;left:3%;top:4%;width:42%;aspect-ratio:1;display:grid;place-items:center;transform:scale(0) rotate(-25deg);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
 .st.t .toolb{transform:none}
 .toolb .ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffd84d 42%,#ffc800 60%,rgba(255,200,0,0) 71%)}
-.toolb img{position:relative;width:74%;height:74%;object-fit:contain}
+.toolb img{position:relative;width:86%;height:86%;object-fit:contain}
 .nameb{position:absolute;left:4%;bottom:6%;background:var(--red);color:#fff;font:400 clamp(22px,3.6vw,42px)/1.25 Lalezar,sans-serif;padding:.1em .8em 0;border-radius:999px;border:4px solid #fff;transform:translateY(180%);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
 .st.n .nameb{transform:none}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
@@ -171,10 +171,10 @@ button.magic{background:linear-gradient(135deg,#5b2fb8,#2a1f6e);border-color:#a9
 .grp{display:inline-block;font:400 28px Lalezar,sans-serif;color:#3a1a05;background:linear-gradient(var(--amber1),var(--amber2));border-radius:999px;padding:4px 18px 0;margin-inline-start:6px;box-shadow:0 0 16px rgba(255,190,70,.6)}
 .winbox{margin-top:12px;border-radius:24px;padding:18px 14px 22px;text-align:center;background:linear-gradient(rgba(12,16,48,.55),rgba(12,16,48,.8)),url(img/fereej.jpg) center/cover;box-shadow:0 0 0 2px rgba(255,210,122,.35)}
 .winbox .lineup .gc{opacity:1}
-.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
-.pc{position:relative;aspect-ratio:3/4;border-radius:20px;background:rgba(255,255,255,.07);border:2px solid var(--line);display:grid;place-items:center;overflow:hidden;opacity:.25;transition:opacity .4s,border-color .4s,box-shadow .4s}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1280px;margin:0 auto}
+.pc{position:relative;aspect-ratio:4/5;border-radius:20px;background:rgba(255,255,255,.07);border:2px solid var(--line);display:grid;place-items:center;overflow:hidden;opacity:.25;transition:opacity .4s,border-color .4s,box-shadow .4s}
 .pc.on{opacity:1;border-color:var(--gold);box-shadow:0 0 22px rgba(255,201,77,.5)}.pc.seen{opacity:1}
-.pc .pt{width:78%;transition:transform .5s,opacity .4s}.pc .pg{position:absolute;bottom:0;height:86%;opacity:0;transform:translateY(12%);transition:all .6s cubic-bezier(.3,1.4,.5,1)}
+.pc .pt{width:97%;transition:transform .5s,opacity .4s}.pc .pg{position:absolute;bottom:0;height:86%;opacity:0;transform:translateY(12%);transition:all .6s cubic-bezier(.3,1.4,.5,1)}
 .pc.seen .pg{opacity:1;transform:none}.pc:not(.on):not(.seen) .pt{opacity:0}.pc:not(.on):not(.seen)::after{content:"؟";font:400 60px Lalezar,sans-serif;color:var(--gold)}.pc.seen .pt{transform:translate(-30%,-55%) scale(.45)}
 .pc b{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(var(--amber1),var(--amber2));color:#3a1a05;font:400 18px Lalezar,sans-serif;padding:2px 12px 0;border-radius:999px;opacity:0;transition:opacity .4s .4s}.pc.seen b{opacity:1}
 .winbox h2{font:400 clamp(30px,4vw,48px)/1.15 Lalezar,sans-serif;color:var(--sun);margin:10px 0 2px}
@@ -210,10 +210,10 @@ button.magic{background:linear-gradient(135deg,#5b2fb8,#2a1f6e);border-color:#a9
 @keyframes jpulse{50%{box-shadow:0 0 0 .5cqw #fff3d0,0 0 6cqw 2cqw rgba(255,200,90,.95)}}
 .jmapbtn{font:700 15px Tajawal,sans-serif;min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;margin-inline-start:6px}
 /* ===== reveal: big lantern picker panel ===== */
-.pk{position:absolute;inset:0;z-index:6;display:grid;grid-template-columns:1fr 1fr;background:radial-gradient(ellipse at 25% 45%,rgba(255,190,80,.22),rgba(10,10,35,.86) 60%),rgba(10,10,35,.55)}
-.pkR,.pkL{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;padding:2cqw}
-.pkR .pkt{width:24cqw;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffd84d 42%,#ffc800 60%,rgba(255,200,0,0) 71%)}
-.pkR .pkt img{width:76%;height:76%;object-fit:contain}
+.pk{position:absolute;inset:0;z-index:6;display:grid;grid-template-columns:1.45fr 1fr;background:radial-gradient(ellipse at 25% 45%,rgba(255,190,80,.22),rgba(10,10,35,.86) 60%),rgba(10,10,35,.55)}
+.pkR,.pkL{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;padding:1.5cqw}
+.pkR .pkt{width:52cqw;aspect-ratio:16/10;display:grid;place-items:center;border-radius:3cqw;background:radial-gradient(ellipse at 50% 50%,#fffef2 0,#fff3c2 45%,#ffd84d 100%);border:.5cqw solid #fff3d0;box-shadow:0 0 4cqw rgba(255,200,90,.8)}
+.pkR .pkt img{width:94%;height:94%;object-fit:contain}
 .pkR .q{font:400 3.4cqw/1.2 Lalezar,sans-serif;color:var(--sun);text-align:center}
 .pkbtn{font:400 3.2cqw/1 Lalezar,sans-serif;color:#3a1a05;background:linear-gradient(var(--amber1),var(--amber2));border:.4cqw solid #fff3d0;border-radius:999px;padding:1.4cqw 3.6cqw .9cqw;cursor:pointer;box-shadow:0 0 3cqw rgba(255,200,90,.7);animation:pkb 1.4s ease-in-out infinite}
 .pkbtn.cards{background:linear-gradient(90deg,#3fb54c 0 50%,#e04545 50% 100%);color:#fff;text-shadow:0 .2cqw .4cqw rgba(0,0,0,.4)}
@@ -223,16 +223,16 @@ button.magic{background:linear-gradient(135deg,#5b2fb8,#2a1f6e);border-color:#a9
 .pkhint{display:flex;gap:1.2cqw;align-items:center;font:700 1.6cqw Tajawal,sans-serif;color:#ffe9b8}
 .pkhint i{width:3.2cqw;height:4cqw;border-radius:.6cqw;border:.25cqw solid #fff;display:grid;place-items:center;font:900 2.2cqw/1 system-ui,sans-serif;font-style:normal;color:#fff}
 .pkhint .g{background:#3fb54c}.pkhint .r{background:#e04545}
-.pkL .lanbig{height:30cqw;transform-origin:50% 2%;animation:swing 2.6s ease-in-out infinite;filter:drop-shadow(0 0 3cqw rgba(255,190,70,.9))}
+.pkL .lanbig{height:26cqw;transform-origin:50% 2%;animation:swing 2.6s ease-in-out infinite;filter:drop-shadow(0 0 3cqw rgba(255,190,70,.9))}
 .pk.spin .lanbig{animation:spinL .5s linear infinite}
 @keyframes spinL{0%{transform:rotate(-14deg) scaleX(1)}25%{transform:rotate(0) scaleX(.55)}50%{transform:rotate(14deg) scaleX(1)}75%{transform:rotate(0) scaleX(.55)}100%{transform:rotate(-14deg) scaleX(1)}}
-.pkL .plq{font:400 3.6cqw/1 Lalezar,sans-serif;color:#ffe9b8;background:rgba(20,16,50,.85);border:.35cqw solid rgba(255,220,150,.55);border-radius:999px;padding:1.2cqw 3.4cqw .7cqw;min-width:24cqw;text-align:center;transition:all .25s}
+.pkL .plq{font:400 3.4cqw/1 Lalezar,sans-serif;color:#ffe9b8;background:rgba(20,16,50,.85);border:.35cqw solid rgba(255,220,150,.55);border-radius:999px;padding:1.2cqw 3cqw .7cqw;min-width:22cqw;text-align:center;transition:all .25s}
 .pkL .plq.win{background:linear-gradient(#ffd27a,#f0a63a);color:#3a1a05;border-color:#fff3d0;transform:scale(1.18);box-shadow:0 0 5cqw 1.5cqw rgba(255,200,90,.85)}
 .rv .cd{z-index:9}
 .pk .cu{z-index:8;position:static;height:24cqw;gap:5cqw;overflow:hidden;order:2}
 .pk.cardsOn .lanbig{display:none}
 .pk.cardsOn .plq{order:1}
-.pk .cu .card{width:12cqw}
+.pk .cu .card{width:10.5cqw}
 .pk .cu .pad i{font-size:6.5cqw}.pk .cu .pad span{font-size:2.2cqw}
 
 /* lantern group picker */
@@ -373,7 +373,7 @@ footer{color:var(--mute);font-size:14px}
       <div class="mapcard"><div class="map" id="map"></div><p class="maphint">بعد كل جولة ينتقل الصندوق إلى المجموعة التالية مع عقارب الساعة</p></div>
     </div>
     <div class="ctrls">
-      <button class="act primary" id="dStart">▶ ابدأ الجولة ١</button>
+      <button class="act primary" id="dStart">▶ ابدأ الجولة ١</button><button class="act magic" id="skipRev">إلى الكشف ←</button>
       <button class="act" id="dPause" disabled>⏸ إيقاف مؤقت</button>
       <button class="act" id="dSkip" disabled>تخطَّ الخطوة</button>
       <button class="act" id="dReset">↺ من البداية</button>
@@ -412,7 +412,7 @@ footer{color:var(--mute);font-size:14px}
       <div id="parade">
         <div class="pgrid" id="pgrid"></div>
         <h2 id="pq">مَن يعمل بهذه الأدوات؟</h2>
-        <div class="ctrls"><button class="act primary" id="pNext">أظهر صاحب المهنة</button></div>
+        <div class="ctrls"><button class="act primary" id="pNext">أظهر صاحب المهنة</button><button class="act" id="pSkip">إلى الاحتفال ←</button></div>
       </div>
       <div id="winEnd" hidden>
       <div class="lineup" id="winLine"></div>
@@ -429,6 +429,7 @@ footer{color:var(--mute);font-size:14px}
         <li>اضغط صندوقًا فتظهر أدواته، واسأل: «مَن يعمل بهذه الأدوات؟».</li>
         <li>بعد اختيار الصندوق تظهر الأدوات يمينًا والفانوس الكبير يسارًا. «اضغط هنا»: يدور الفانوس ويختار مجموعة دون تكرار، فيقف تلميذ منها ويسمّي صاحب المهنة.</li>
         <li>«هيا بطاقاتنا!»: عدّ ١، ٢، ٣… ارفعوا! فتقيّم المجموعات الأخرى الإجابة بالبطاقة الخضراء (أتفق) أو الحمراء (لا أتفق)، وسجّل في قائمة الشطب.</li>
+        <li>المرونة: تقدر تنتقل لأي مرحلة بدون ما تكمل كل الصناديق: «إلى الختام» تحت الصناديق، و«إلى الاحتفال» في عرض الأدوات.</li>
         <li>«افتح الصندوق»: ينفتح ويعود الضيف ويقول «لقد عدت!»، ثم قدّم تغذية راجعة على الإجابة.</li>
       </ul>
     </details>
@@ -516,7 +517,7 @@ function qShow(){const c=$('meetCap');c.classList.remove('say');c.innerHTML=`<sp
 function meet(play){stop();const g=G[mi];mst=stage($('meetStage'),g);set(mst,['p','c']);shown=false;qi=0;
  later(()=>set(mst,['p','c','t']),450);
  $('hear').textContent='✨ أظهر الضيف';qShow();document.querySelectorAll('.avatar').forEach((a,i)=>a.classList.toggle('on',i===mi));
- $('prev').disabled=mi===0;const last=mi===G.length-1;$('next').hidden=last;$('poof').hidden=!last}
+ $('prev').disabled=mi===0;const last=mi===G.length-1;$('next').hidden=last;$('poof').hidden=false}
 function showGuest(){const g=G[mi];stop();shown=true;flash(mst);sound('sparkle');set(mst,['p','c','t','n']);
  const c=$('meetCap');c.classList.add('say');c.textContent=g.intro;$('qdots').innerHTML='';$('ask').disabled=true;$('hear').textContent='🔊 استمع للضيف';
  later(()=>say(g,'tool',g.intro),600)}
@@ -525,14 +526,14 @@ $('avatars').addEventListener('click',e=>{const b=e.target.closest('.avatar');if
 $('prev').onclick=()=>{if(mi>0){mi--;meet(true)}};
 $('next').onclick=()=>{if(mi<G.length-1){mi++;meet(true)}};
 $('hear').onclick=()=>{if(!shown)showGuest();else say(G[mi],'tool',G[mi].intro)};
-$('poof').onclick=()=>{stop();$('meet').hidden=true;$('vanish').hidden=false;$('toGame').hidden=true;$('vTitle').textContent='ضيوفنا الأربعة';$('vText').textContent='صانع الفخّار، وصانع السفن، وتاجر المجوهرات، والمزارع… لكن ما هذا الصوت؟';
+$('poof').onclick=()=>{stop();$('meet').hidden=true;$('vanish').hidden=false;$('toGame').hidden=false;$('vTitle').textContent='ضيوفنا الأربعة';$('vText').textContent='صانع الفخّار، وصانع السفن، وتاجر المجوهرات، والمزارع… لكن ما هذا الصوت؟';
  $('lineup').innerHTML=G.map((g,i)=>`<div class="g" id="g${i}"><img class="gc" src="img/${g.id}.png" alt="${g.name}"><img class="gs" src="img/${g.id}_sil.png" alt=""></div>`).join('');
  later(()=>{sound('poof');$('lineup').classList.add('shake')},1200);
  later(()=>{const f=$('vflash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');G.forEach((g,i)=>$('g'+i).classList.add('dark'))},2000);
  G.forEach((g,i)=>later(()=>$('g'+i).classList.add('fly'),2900+i*260));
  later(()=>{$('lineup').classList.remove('shake');$('vTitle').textContent='لقد اختفى ضيوفنا!';$('vText').textContent='لكنهم تركوا لنا رسالة… هيا نستمع إليها!';$('msg').hidden=false},4400)};
 const MSG=['يَا أَصْدِقَاءَنَا! دَفَنَّا أَدَوَاتِنَا فِي الصَّنَادِيقِ.','اِبْحَثُوا عَنْهَا، وَأَخْرِجُوهَا بِهُدُوءٍ.','تَذَكَّرُوا مَنْ يَعْمَلُ بِكُلِّ أَدَاةٍ.','وَإِذَا سَمَّيْتُمُونَا… نَعُودُ إِلَيْكُمْ!'];
-$('msg').onclick=()=>{stop();$('msg').hidden=true;$('toGame').hidden=true;$('vTitle').textContent='رسالة الضيوف';
+$('msg').onclick=()=>{stop();$('msg').hidden=true;$('vTitle').textContent='رسالة الضيوف';
  $('lineup').innerHTML=G.map((g,i)=>`<div class="g ghost" id="g${i}"><img class="gc" src="img/${g.id}.png" alt=""><img class="gs" src="img/${g.id}_sil.png" alt="${g.name}"></div>`).join('');
  sound('pop');const step=i=>{G.forEach((g,j)=>$('g'+j).classList.toggle('talk',j===i));if(i>=MSG.length){$('vTitle').textContent='صناديق التنقيب!';$('vText').textContent='هيا نبحث في الصناديق ونتذكّر أصحاب الأدوات.';$('toGame').hidden=false;$('msg').hidden=false;$('msg').textContent='🔊 أعد الرسالة';return}
   $('vText').textContent=MSG[i];say(G[i],'msg',MSG[i],()=>later(()=>step(i+1),350))};
@@ -601,6 +602,7 @@ $('dPause').onclick=()=>{if(D.phase<0)return;if(D.paused){D.paused=false;D.t0=pe
 $('dSkip').onclick=()=>{if(D.phase>=0){D.paused=false;nextPhase()}};
 $('dReset').onclick=digReset;
 $('toReveal').onclick=()=>showMap(4,()=>go('reveal'));
+$('skipRev').onclick=()=>showMap(4,()=>go('reveal'));
 $('rtb').addEventListener('change',()=>{rtSum();if(D.phase<0&&D.round<4)$('rnum').textContent=toAr(durs(D.round)[0])});rtSum();
 
 /* chapter 3: what did we find? */
@@ -610,7 +612,7 @@ function rvScene(){let s=`<div class="fereej rv${sel>=0?' pick':''}" id="rvScene
  s+=BX.map((b,i)=>{const g=G[b.g],d=opened.has(i);return `<button class="ch${d?' open done':''}${sel===i?' sel':''}" id="ch${i}" data-i="${i}" style="left:${RX[i]-7.5}%" aria-label="الصندوق ${b.name}${d?'، '+g.name:''}"><span class="beam"></span><img class="gst" src="img/${g.id}.png" alt=""><img class="tl" src="img/tool_${g.id}.png" alt=""><span class="nm">${g.name}</span>${chest(b)}<span class="lbl">${b.name}</span></button>`}).join('');
  s+=`<div class="cd" id="cd"></div></div>`;$('rvWrap').innerHTML=s;$('rvCount').textContent=`(فُتح ${opened.size} من 4)`;rvBar()}
 function rvBar(){const b=BX[sel];let h;
- if(sel<0)h=`<div class="rvq">${opened.size<4?'اختر صندوقًا… ماذا وجدنا؟':'فُتحت كل الصناديق!'}</div>${opened.size===4?'<div class="ctrls"><button class="act magic" id="rvFinal">🎉 احتفلوا بعودة الضيوف</button></div>':''}`;
+ if(sel<0)h=`<div class="rvq">${opened.size<4?'اختر صندوقًا… ماذا وجدنا؟':'فُتحت كل الصناديق!'}</div><div class="ctrls"><button class="act magic" id="rvFinal">🎉 ${opened.size===4?'احتفلوا بعودة الضيوف':'إلى الختام'}</button></div>`;
  else h=`<div class="rvq" id="rvq"><span class="sw" style="background:${b.c}"></span>الصندوق ${b.name}… مَن يعمل بهذه الأدوات؟</div>
  <div class="ctrls"><button class="act" id="rv0">إلغاء واختيار صندوق آخر</button></div>`;
  $('rvBar').innerHTML=h}
@@ -665,10 +667,11 @@ function winEnd(){$('parade').hidden=true;$('winEnd').hidden=false;$('winLine').
 let pst='ask';
 $('pNext').onclick=()=>{if(pst==='ask'){$('pc'+pi).classList.add('seen');sound('sparkle');$('pq').textContent=G[pi].name;pst='shown';$('pNext').textContent=pi<G.length-1?'الأدوات التالية ←':'🎉 احتفلوا بعودة الضيوف';return}
  pi++;if(pi>=G.length){winEnd();return}$('pc'+pi).classList.add('on');$('pq').textContent='مَن يعمل بهذه الأدوات؟';pst='ask';$('pNext').textContent='أظهر صاحب المهنة';sound('pop')};
+$('pSkip').onclick=()=>winEnd();
 $('rvAgain').onclick=()=>{$('rvWin').hidden=true;$('rvMain').hidden=false;rvScene()};
 $('rvReset').onclick=()=>{stop();opened.clear();sel=-1;usedG=[];$('rvWin').hidden=true;$('rvOpen').hidden=true;$('rvMain').hidden=false;rvScene()};
 
-function go(m){stop();document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.m===m?'true':'false'));digHalt();['learn','dig','reveal'].forEach(k=>$(k).hidden=k!==m);
+function go(m){stop();JP=Math.max(JP,{learn:1,dig:3,reveal:4}[m]||1);document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.m===m?'true':'false'));digHalt();['learn','dig','reveal'].forEach(k=>$(k).hidden=k!==m);
  if(m==='learn'){mi=0;meet(false);welcome()}
  if(m==='dig'&&D.phase<0&&D.round===0)digReset();
  if(m==='reveal'){$('rvOpen').hidden=true;$('rvWin').hidden=true;$('rvMain').hidden=false;rvScene()}}
