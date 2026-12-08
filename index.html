@@ -183,6 +183,29 @@ button.magic{background:linear-gradient(135deg,#5b2fb8,#2a1f6e);border-color:#a9
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
 @keyframes cd{0%{opacity:0;transform:scale(1.8)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.9)}}
+/* lantern group picker */
+.lp{position:absolute;left:0;right:0;top:3%;height:30%;z-index:5;pointer-events:none}
+.lp .gb{position:absolute;top:58%;transform:translateX(-50%);width:9cqw;height:9cqw;border-radius:50%;display:grid;place-items:center;text-align:center;background:rgba(20,16,50,.78);border:.35cqw solid rgba(255,220,150,.45);color:#ffe9b8;font:400 2cqw/1 Lalezar,sans-serif;transition:all .25s}
+.lp .gb b{display:block;font-size:3.6cqw;line-height:.9}
+.lp .gb.used{opacity:.35}
+.lp .gb.hot{background:rgba(255,190,70,.35);border-color:#ffd27a}
+.lp .gb.win{background:linear-gradient(#ffd27a,#f0a63a);color:#3a1a05;border-color:#fff3d0;transform:translateX(-50%) scale(1.25);box-shadow:0 0 4cqw 1cqw rgba(255,200,90,.85)}
+.lp .lan{position:absolute;top:-2%;width:8cqw;transform:translateX(-50%);transition:left .2s ease-in-out;filter:drop-shadow(0 0 1.6cqw rgba(255,190,70,.95))}
+.lp .lan svg{display:block;width:100%;transform-origin:50% 0;animation:swing 1s ease-in-out infinite}
+.lp.done .lan svg{animation:swing 2.4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+/* green / red cards */
+.cu{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:6;display:flex;justify-content:center;gap:12cqw;pointer-events:none}
+.cu .card{width:15cqw;display:flex;flex-direction:column;align-items:center;transform:translateY(110%);animation:up .7s cubic-bezier(.3,1.5,.5,1) forwards}
+.cu .card:nth-child(2){animation-delay:.15s}
+.cu .pad{width:100%;aspect-ratio:1/1.1;border-radius:2cqw;border:.6cqw solid #fff;display:grid;place-items:center;align-content:center;color:#fff;box-shadow:0 1cqw 3cqw rgba(0,0,0,.5);animation:wave 1.2s .8s ease-in-out infinite}
+.cu .pad i{font:900 8cqw/1 system-ui,sans-serif;font-style:normal}
+.cu .pad span{font:400 2.6cqw/1.2 Lalezar,sans-serif}
+.cu .g .pad{background:linear-gradient(#5fd068,#2e9a3a)}
+.cu .r .pad{background:linear-gradient(#ff6b6b,#d23434)}
+.cu .stick{width:1.4cqw;flex:1;background:linear-gradient(90deg,#c8915a,#e8b77f,#a8743f);border-radius:0 0 .5cqw .5cqw}
+@keyframes up{to{transform:translateY(0)}}
+@keyframes wave{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media(max-width:820px){.digwrap{grid-template-columns:1fr}}
 .win{margin-top:12px;background:linear-gradient(var(--amber1),var(--amber2));color:#3a1a05;border-radius:999px;padding:12px;text-align:center;font:400 30px Lalezar,sans-serif;box-shadow:0 0 30px rgba(255,190,70,.6)}
 details.picker{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-top:12px}
@@ -517,11 +540,25 @@ function rvBar(){const b=BX[sel];let h;
  <div class="ctrls"><button class="act" id="rv3">🏮 اختر مجموعة</button><button class="act" id="rv1">١، ٢، ٣… ارفعوا البطاقات!</button><button class="act magic" id="rv4">✨ افتح الصندوق</button><button class="act" id="rv0">إلغاء</button></div>`;
  $('rvBar').innerHTML=h}
 function rvSelect(i){if(opened.has(i))return;stop();sel=i;sound('pop');rvScene()}
-function countdown(){const cd=$('cd');const c=ac();let k=0;const w=['١','٢','٣','ارفعوا!'];const run=()=>{if(k>=w.length)return;cd.textContent=w[k];cd.style.fontSize=k===3?'9cqw':'';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');c&&beep(c,k===3?1320:660,c.currentTime,.25,'triangle',.35);k++;later(run,850)};run()}
+function cardsUp(){const sc=$('rvScene');const o=sc.querySelector('.cu');if(o)o.remove();const cu=document.createElement('div');cu.className='cu';
+ cu.innerHTML='<div class="card g"><div class="pad"><i>✓</i><span>أتفق</span></div><div class="stick"></div></div><div class="card r"><div class="pad"><i>✗</i><span>لا أتفق</span></div><div class="stick"></div></div>';sc.appendChild(cu);sound('pop')}
+function countdown(){const cd=$('cd');const c=ac();let k=0;const w=['١','٢','٣','ارفعوا!'];const o=document.querySelector('#rvScene .cu');if(o)o.remove();const run=()=>{if(k>=w.length){cardsUp();return}cd.textContent=w[k];cd.style.fontSize=k===3?'9cqw':'';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');c&&beep(c,k===3?1320:660,c.currentTime,.25,'triangle',.35);k++;later(run,850)};run()}
+const LAN='<svg viewBox="0 0 60 110"><line x1="30" y1="0" x2="30" y2="14" stroke="#c9a24a" stroke-width="3"/><circle cx="30" cy="17" r="5" fill="none" stroke="#e8c26a" stroke-width="3"/><path d="M16 24h28l-4 8H20z" fill="#b8862e"/><path d="M18 32h24c4 10 6 24 4 40H14c-2-16 0-30 4-40z" fill="#ffd77a" stroke="#b8862e" stroke-width="3"/><path d="M30 34v36M22 36c-2 10-2 22 0 34M38 36c2 10 2 22 0 34" stroke="#b8862e" stroke-width="2" fill="none"/><ellipse cx="30" cy="54" rx="7" ry="11" fill="#fff6c8"/><path d="M12 72h36l-4 8H16z" fill="#b8862e"/><path d="M26 80h8v10h-8z" fill="#b8862e"/></svg>';
+function clearOv(){['lp','cu'].forEach(k=>{const e=document.querySelector('#rvScene .'+k);if(e)e.remove()})}
 function pickGroup(){const n=Math.min(8,Math.max(2,+$('nGroups').value||4));let left=[...Array(n).keys()].filter(x=>!usedG.includes(x));if(!left.length){usedG=[];left=[...Array(n).keys()]}
- const fin=left[Math.floor(Math.random()*left.length)];usedG.push(fin);const q=$('rvq');let t=0;const c=ac();
- const spin=()=>{const v=t<14?Math.floor(Math.random()*n):fin;q.innerHTML=`مَن يعمل بهذه الأدوات؟ <span class="grp">المجموعة ${AR[v]}</span>`;c&&beep(c,t<14?500+t*40:1200,c.currentTime,.08,'square',.06);if(t++<14)later(spin,60+t*12)};spin()}
-function rvOpenBox(){const i=sel;if(i<0)return;stop();const b=BX[i],g=G[b.g];const el=$('ch'+i);el.classList.add('open');sound('creak');later(()=>{sound(g.snd)},700);
+ const fin=left[Math.floor(Math.random()*left.length)];const before=[...usedG];usedG.push(fin);const q=$('rvq');const c=ac();clearOv();
+ const sc=$('rvScene');const X=i=>((i+.5)*100/n*.7+15);
+ const lp=document.createElement('div');lp.className='lp';
+ lp.innerHTML=[...Array(n).keys()].map(i=>`<div class="gb${before.includes(i)?' used':''}" id="gb${i}" style="left:${X(n-1-i)}%">المجموعة<b>${AR[i]}</b></div>`).join('')+`<div class="lan" id="lan" style="left:50%">${LAN}</div>`;
+ sc.appendChild(lp);
+ // path: hop over the groups still allowed, several laps, end on fin
+ const p=[...(left.length>1?left:[...Array(n).keys()])].sort((a,b)=>a-b);let seq=[];for(let k=0;k<3;k++)seq=seq.concat(p);seq=seq.concat(p.slice(0,p.indexOf(fin)+1));
+ let t=0;q.innerHTML='مَن يعمل بهذه الأدوات؟ <span class="grp">الفانوس يختار…</span>';
+ const hop=()=>{const v=seq[t];lp.querySelectorAll('.gb').forEach(e=>e.classList.remove('hot'));const gb=$('gb'+v);gb.classList.add('hot');$('lan').style.left=gb.style.left;
+  const last=t===seq.length-1;c&&beep(c,last?1200:520+(t%6)*50,c.currentTime,.09,'square',.06);
+  if(last){later(()=>{gb.classList.remove('hot');gb.classList.add('win');lp.classList.add('done');sound('sparkle');q.innerHTML=`مَن يعمل بهذه الأدوات؟ <span class="grp">المجموعة ${AR[fin]}</span>`},250);return}
+  t++;later(hop,110+Math.pow(t/seq.length,3)*520)};later(hop,300)}
+function rvOpenBox(){const i=sel;if(i<0)return;stop();clearOv();const b=BX[i],g=G[b.g];const el=$('ch'+i);el.classList.add('open');sound('creak');later(()=>{sound(g.snd)},700);
  later(()=>{opened.add(i);rvCur=b.g;$('rvCount').textContent=`(فُتح ${opened.size} من 4)`;sel=-1;$('rvMain').hidden=true;$('rvOpen').hidden=false;rst=stage($('rvStage'),g);set(rst,['t']);$('rvCap').textContent='';
   later(()=>{flash(rst);sound('back');confetti();set(rst,['t','c'])},700);later(()=>set(rst,['t','c','n']),1200);later(()=>{$('rvCap').textContent=g.back;say(g,'back',g.back)},1400)},2300)}
 $('rvWrap').addEventListener('click',e=>{const c=e.target.closest('.ch');if(c)rvSelect(+c.dataset.i)});
